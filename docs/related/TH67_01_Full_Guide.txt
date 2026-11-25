@@ -28,9 +28,9 @@ Windows 11 / 2025 年案例仅确认控制台可用, 未确认原生备份; 建�
 
 2.1 连接服务器
 
-WHS v1 的客户端安装地址为 http://WHSV1:55000, 也可以通过共享目录 \\WHSV1\Software\Home Server Connector Software 获取安装程序.
+WHS v1 的客户端安装地址为 http://WHSV1:55000 , 也可以通过共享目录 \\WHSV1\Software\Home Server Connector Software 获取安装程序.
 
-WHS 2011 的客户端安装地址为 http://WHS2011/connect.
+WHS 2011 的客户端安装地址为 http://WHS2011/connect .
 
 请将示例服务器名称替换为实际名称. 如果同时部署两代 WHS, 应为它们设置不同的计算机名称和 IP 地址. 同一客户端不宜混装两代 Connector.
 
@@ -120,7 +120,7 @@ Windows 8.0 不适用于 .NET Framework 4.8 或 Windows 8.1 Update 补丁. 如�
 微软已不再为 Windows 10 提供原生 MCE. 建议使用非 N 版 x64 系统, 或已经安装所需媒体组件的系统.
 
 1. 备份系统以及现有的 MCE 数据库、配置和调谐器设置. 如果安装过社区版 WMC, 应先使用对应的卸载程序卸载, 并重启电脑.
-2. 从项目发布页下载 x64 MSI 安装程序: https://github.com/garyan2/wmcsetup/releases. 原资料记录的候选版本为 8.9.6; 如有兼容性问题, 可考虑回退至旧版, 但无需叠加安装.
+2. 从项目发布页下载 x64 MSI 安装程序: https://github.com/garyan2/wmcsetup/releases . 原资料记录的候选版本为 8.9.6; 如有兼容性问题, 可考虑回退至旧版, 但无需叠加安装.
 3. 选择普通安装, 暂不启用 Mini-Mods 或 Tuner Aid 等可选组件. 8.9.3 及后续版本的 Microsoft DVD Player 依赖应按照发布说明处理, 旧版则应参照作者的安装说明.
 4. 安装完成后重启电脑, 运行 ehshell.exe. 应先测试普通媒体播放、遥控器及 DVD 播放, 再测试电视功能.
 
