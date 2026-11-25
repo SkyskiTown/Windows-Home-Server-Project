@@ -8,7 +8,7 @@
 
 **优先级：** 原生 MCE -> 解码器/内嵌插件 -> PowerDVD 官方集成 -> Kodi 备用. 每项只安装一套. 不装台标美化、MCEBuddy、EventGhost、Simple Radio、TMT、重复解码包、其他 CyberLink 套件. Virtual CloneDrive 仅 My Movies 自动挂载必需时安装. Win8.1 已全补丁, 不重复安装 KB2919442/KB2919355.
 
-**说明：** 所有 TXT 为 UTF-16 LE BOM + CRLF, 可由 Vista 至 Win11 记事本打开. 文件名全 ASCII. Links.html 是 UTF-8 可点击离线索引. 外部安装包未随附, 旧链接可能失效; 明确区分官方直链、发布页、历史档案、案例、需要自备授权. 不把缺失安装包伪称已获取.
+**说明：** 所有 TXT 为 UTF-16 LE BOM + CRLF, 可由 Vista 至 Win11 记事本打开. 文件名全 ASCII. Links.html 是 UTF-8 可点击离线索引. 外部安装包未随附, 旧链接可能失效; 明确区分官方直链、发布页、历史档案、案例、需要自备授权. 尚未取得的安装包仅保留下载线索.
 
 **安装前：** 为当前系统做可恢复镜像, 保留有效密钥及原始安装介质, 一次只修改一个模块. 旧 Windows/WHS 只在隔离可信 LAN 使用, 不暴露公网. 所有实际功能以验收为准.
 
@@ -154,7 +154,7 @@ v1 Win11失败案例: https://learn.microsoft.com/en-us/answers/questions/425167
 
 **MCE：** Original Media Center Pack preferred
 
-1. 你现有的 Windows 8.1 已全补丁. 管理员 DISM /Online /Get-CurrentEdition, ProfessionalWMC 直接运行 ehshell.exe. 零售 Pro 非N可按控制面板 -> 向 Windows 8.1 添加功能 -> 我已拥有产品密钥 -> 合法 Media Center Pack 密钥. 已停售且在线流程不保证; 需要已有授权介质. 若原生路径无法完成, 社区 wmcsetup 项目明确列8.1为目标, 可在系统备份后测试, 不覆盖已有原生 MCE. 两条路线二选一. KB2919442、KB2919355不重复下载. 其余按通用阶段.
+1. 你现有的 Windows 8.1 已全补丁. 管理员 DISM /Online /Get-CurrentEdition, ProfessionalWMC 直接运行 ehshell.exe. 零售 Pro 非N可按控制面板 -> 向 Windows 8.1 添加功能 -> 我已拥有产品密钥 -> 合法 Media Center Pack 密钥. 已停售且在线流程不保证; 需要准备原版安装介质. 若原生路径无法完成, 社区 wmcsetup 项目明确列8.1为目标, 可在系统备份后测试, 不覆盖已有原生 MCE. 两条路线二选一. KB2919442、KB2919355不重复下载. 其余按通用阶段.
 
 ### Windows 10 x64 (22H2 or existing compatible build)
 
@@ -262,11 +262,11 @@ XMLTV: https://epg.pw/xmltv.html?lang=zh-hans
 
 ### 1. 安装前
 
-使用自有正版 WHS v1 安装 DVD、Connector CD 和 PC Restore CD; 原厂 D400/HP/Acer 无头服务器应优先用对应原厂恢复介质, 不把其他品牌恢复盘混用. 历史版本及哈希线索 https://www.betaarchive.com/forum/viewtopic.php?t=42187 . 无确认可公开获取的合法完整ISO直链, 不编造. WHS v1 基于 Server 2003 x86, 不是2011. 使用兼容32位存储/网卡驱动, 空白系统盘 (建议160GB以上), 数据盘先断开. 旧机使用Legacy BIOS/MBR, 不用GPT大盘或4Kn作系统盘. 数据盘优先单盘&lt;=2TB及512字节逻辑扇区, 512e兼容需验证. VM可用1-2 vCPU/2GB RAM、Legacy BIOS、IDE/SATA及兼容网卡, 桥接可信LAN. 不把同一物理盘同时交给飞牛OS与WHS写入. 虚拟机底层 RAID 不替代独立备份.
+准备 WHS v1 安装光盘、客户端连接软件光盘（Connector CD）和计算机恢复光盘（PC Restore CD）; Lenovo D400、HP 和 Acer 等品牌家用服务器应优先使用对应型号的原厂恢复介质, 不把其他品牌恢复盘混用. 历史版本及哈希线索 https://www.betaarchive.com/forum/viewtopic.php?t=42187 . 目前尚未找到经过确认的完整 ISO 下载地址. WHS v1 基于 Server 2003 x86, 不是2011. 使用兼容32位存储/网卡驱动, 空白系统盘 (建议160GB以上), 数据盘先断开. 旧机使用Legacy BIOS/MBR, 不用GPT大盘或4Kn作系统盘. 数据盘优先单盘&lt;=2TB及512字节逻辑扇区, 512e兼容需验证. VM可用1-2 vCPU/2GB RAM、Legacy BIOS、IDE/SATA及兼容网卡, 桥接可信LAN. 不把同一物理盘同时交给飞牛OS与WHS写入. 虚拟机底层 RAID 不替代独立备份.
 
 ### 2. 安装
 
-从 DVD 启动, 选择 New Installation (会清除安装选中的磁盘, 无头OEM按原厂向导). 不选 Server Reinstallation 作为新装. 输入原授权密钥、服务器名(例 WHSV1)、强管理员密码、日期时间. 完成安装后检查系统盘、网卡及 Console, 路由器 DHCP 保留服务器 IP. 在安装完成并做快照后逐个添加空数据盘, 不将已有数据的磁盘直接加入池. 使用 Console -> Server Storage -> Add, 注意该操作可能格式化. Drive Extender 管理共享文件夹, 对重要共享开启 Folder Duplication (至少两块物理/独立虚拟磁盘, 不视为独立备份); 不手动搬运 DE tombstones 或 D:\\DE, 不把普通RAID教程直接用于DE. 共享 Music/Photos/Videos/Recorded TV/Software 建用户权限, 开启非空密码, 不开放来宾. 定期独立备份数据及备份数据库.
+从 DVD 启动, 选择 New Installation (会清除安装选中的磁盘, 品牌家用服务器请按照原厂恢复向导操作). 不选 Server Reinstallation 作为新装. 输入产品密钥、服务器名(例 WHSV1)、管理员密码（建议使用强密码）、日期时间. 完成安装后检查系统盘、网卡及 Console, 路由器 DHCP 保留服务器 IP. 在安装完成并做快照后逐个添加空数据盘, 不将已有数据的磁盘直接加入池. 使用 Console -> Server Storage -> Add, 注意该操作可能格式化. Drive Extender 管理共享文件夹, 对重要共享开启 Folder Duplication (至少两块物理/独立虚拟磁盘, 不视为独立备份); 不手动搬运 DE tombstones 或 D:\\DE, 不把普通RAID教程直接用于DE. 共享 Music/Photos/Videos/Recorded TV/Software 建用户权限, 开启非空密码, 不开放来宾. 定期独立备份数据及备份数据库.
 
 ### 3. 服务端更新
 
@@ -282,7 +282,7 @@ v1只有SMB1服务端. Vista/7/8/8.1通常保留SMB1客户端能力, 但不要�
 
 ### 6. Windows 8/8.1/10/11 非官方案例
 
-Windows 8/10曾有长期使用WHS v1备份的用户报告, 升Win11后Connector消失且不能重装: https://learn.microsoft.com/en-us/answers/questions/4251673/windows-11-and-windows-home-server-connector . 不是官方支持. Win8/8.1/10优先测试第4节PP3包, 不行再用兼容模式尝试, 不盲改系统服务/注册表. Win11 2025-03-16的Acer WHS v1案例: 将安装CD复制到USB, 将 setup.exe 与 WHSConnector_x64.msi 的兼容模式设为Vista, 执行setup.exe, 在开始菜单或托盘找到Windows Home Server Console. 原帖无法完整回忆过程, 远程桌面失败, 未报告备份/恢复成功, 所以仅作为实验路线. 原文 https://forum.home-server-blog.de/viewtopic.php?p=178413 . 实操优先使用已更新服务器的对应包, 备份系统, 本机管理员运行, 确认服务及日志, 不预先关闭现代安全功能. 若失败保留原备份、卸载失败客户端, 使用独立备份. 不承诺Win11的原生备份.
+Windows 8/10曾有长期使用WHS v1备份的用户报告, 升Win11后Connector消失且不能重装: https://learn.microsoft.com/en-us/answers/questions/4251673/windows-11-and-windows-home-server-connector . 不是官方支持. Win8/8.1/10优先测试第4节PP3包, 不行再用兼容模式尝试, 不盲改系统服务/注册表. Win11 2025-03-16的Acer WHS v1案例: 将安装CD复制到USB, 将 setup.exe 与 WHSConnector_x64.msi 的兼容模式设为Vista, 执行setup.exe, 在开始菜单或托盘找到Windows Home Server Console. 原帖无法完整回忆过程, 远程桌面失败, 未报告备份/恢复成功, 所以仅作为实验路线. 原文 https://forum.home-server-blog.de/viewtopic.php?p=178413 . 实操优先使用已更新服务器的对应包, 备份系统, 本机管理员运行, 确认服务及日志, 不预先关闭现代安全功能. 若失败保留原备份、卸载失败客户端, 使用独立备份. Windows 11 的原生备份功能尚未得到验证.
 
 ### 7. 备份与恢复
 
@@ -316,7 +316,7 @@ WHS 2011 最多 10 台 Connector 客户端。停止支持的系统限制在可�
 
 ### 1. 准备安装介质
 
-使用有授权的 WHS 2011 RTM x64 安装 DVD 或 ISO, 不是 WHS v1、SBS 2011 Essentials 或 Server 2012 Essentials。微软订阅历史下载入口 (能否获得取决于账号和库存): https://my.visualstudio.com/Downloads
+准备 WHS 2011 RTM x64 安装光盘或 ISO 镜像, 不是 WHS v1、SBS 2011 Essentials 或 Server 2012 Essentials。微软订阅历史下载入口 (能否获得取决于账号和库存): https://my.visualstudio.com/Downloads
 
 **英文服务端 ISO：** en_server_install_disc_windows_home_server_2011_x64_dvd_658487.iso
 
@@ -340,7 +340,7 @@ WHS 2011 最多 10 台 Connector 客户端。停止支持的系统限制在可�
 
 - **2.1** 物理机: 使用单独空白系统盘 (建议 >=160GB, 4GB RAM 或以上; 2GB 为最低要求), 先断开存有数据的硬盘。优先使用有兼容驱动的 SATA/AHCI 或虚拟 SATA 控制器。安装会清除目标盘数据。
 
-- **2.2** 如果在飞牛 OS 的 i9 NAS 内运行 WHS 2011, 推荐 x86-64 虚拟机, 2-4 vCPU, 4-8GB RAM, 160-200GB 系统虚拟盘, 另加数据虚拟盘。用 BIOS/Legacy 虚拟固件作为保守起点, 虚拟网卡选有 Server 2008 R2 驱动的型号, 桥接到可信 LAN, 让客户机可直接访问服务器。不要把同一物理硬盘同时交给宿主与虚拟机写入。若 D400 作为服务器, 先验证 x64 驱动及无头安装方案, 2GB 内存仅适合轻负载。
+- **2.2** 如果在飞牛 OS 的 i9 NAS 内运行 WHS 2011, 推荐 x86-64 虚拟机, 2-4 vCPU, 4-8GB RAM, 160-200GB 系统虚拟盘, 另加数据虚拟盘。用 BIOS/Legacy 虚拟固件作为保守起点, 虚拟网卡选有 Server 2008 R2 驱动的型号, 桥接到可信 LAN, 让客户机可直接访问服务器。不要把同一物理硬盘同时交给宿主与虚拟机写入。若 D400 作为服务器, 先验证 x64 驱动及不连接显示器时的系统安装方法, 2GB 内存仅适合轻负载。
 
 - **2.3** 从 DVD 启动, 选择全新安装, 完成磁盘选择、地区、服务器名 (示例 WHS2011)、管理员密码、产品密钥和时间设置。保留工作组配置, 不使用域加入补丁。完成后用 DHCP 地址保留固定服务器 IP (示例 192.168.1.20)。确认网卡与本地 Dashboard 能正常工作。
 
