@@ -6,13 +6,15 @@ Windows Home Server (WHS) 历史资源保存与部署研究项目。
 
 ## 已归档文档
 
-| 文档 | 内容 |
-| --- | --- |
-| [WHS_v1.txt](docs/WHS_v1.txt) | WHS v1、Power Pack、安装与客户端部署 |
-| [WHS_2011.txt](docs/WHS_2011.txt) | WHS 2011、更新补丁、Connector 与兼容性 |
-| [TH67_02_Downloads.txt](docs/related/TH67_02_Downloads.txt) | 下载资源与参考链接 |
-| [02_完整下载及参考链接.txt](docs/related/02_完整下载及参考链接.txt) | 历史下载与参考资料 |
-| [TH67_01_Full_Guide.txt](docs/related/TH67_01_Full_Guide.txt) | 影音主机及 WHS 联动部署 |
+Markdown 版供 GitHub 在线阅读，TXT 版保留原始内容，供下载及旧版 Windows 使用。两种格式并存；Markdown 只调整排版，不代表重新验证历史链接或兼容性。
+
+| 文档 | Markdown 在线阅读 | TXT 原版 |
+| --- | --- | --- |
+| WHS v1 部署教程 | [Markdown](docs/WHS_v1.md) | [TXT](docs/WHS_v1.txt) |
+| WHS 2011 部署教程 | [Markdown](docs/WHS_2011.md) | [TXT](docs/WHS_2011.txt) |
+| TH67+ 下载资源与参考链接 | [Markdown](docs/related/TH67_02_Downloads.md) | [TXT](docs/related/TH67_02_Downloads.txt) |
+| 完整下载及参考链接 | [Markdown](docs/related/02_完整下载及参考链接.md) | [TXT](docs/related/02_完整下载及参考链接.txt) |
+| TH67+ 完整部署手册 | [Markdown](docs/related/TH67_01_Full_Guide.md) | [TXT](docs/related/TH67_01_Full_Guide.txt) |
 
 ## 资源归档范围
 
