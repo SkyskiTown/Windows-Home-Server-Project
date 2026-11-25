@@ -1,10 +1,10 @@
 # 软件下载及参考案例链接
 
-> 原始文本：[TXT 版本](TH67_02_Downloads.txt)。本版仅整理排版，保留原文资料及历史状态。
+> 配套文本：[TXT 版本](TH67_02_Downloads.txt)。保留原有资源编号、链接及历史状态。
 
 2026-11-24
 
-**说明：** 直链、下载页、KB目录、历史存档、案例分别标注. 历史链接可失效, 尤其微软旧补丁. 未取得可验证二进制的项目不宣称已下载. OEM和系统ISO需合法介质.
+说明：直链、下载页、KB目录、历史存档、案例分别标注。历史链接可失效，尤其微软旧补丁。未取得可验证二进制的项目不宣称已下载. OEM和系统ISO需合法介质。
 
 ## 系统
 
@@ -42,7 +42,7 @@ TH67+ CPU/TPM 不在正式支持范围
 
 <https://github.com/garyan2/wmcsetup/releases>
 
-8.9.6 已发布; 按实际版本测试
+8.9.6 已发布；按实际版本测试
 
 ### 008. 社区版 WMC MSI x64 [项目直链]
 
@@ -62,7 +62,7 @@ TH67+ CPU/TPM 不在正式支持范围
 
 <https://www.catalog.update.microsoft.com/Search.aspx?q=KB953272>
 
-OEM组件; 不保证可获取
+OEM组件；不保证可获取
 
 ### 012. Vista TV Pack 更新 KB977864 [目录]
 
@@ -86,13 +86,13 @@ OEM组件; 不保证可获取
 
 <https://www.nvidia.com/en-us/drivers/details/228714/>
 
-核对列表; 普通播放
+核对列表；普通播放
 
 ### 016. NVIDIA 按系统选 GTX960 [官方]
 
 <https://www.nvidia.com/Download/Find.aspx>
 
-Win10/11 选 Maxwell 兼容驱动, 不默认最新通用包
+Win10/11 选 Maxwell 兼容驱动，不默认最新通用包
 
 ### 017. 映泰 TH67+ [官方]
 
@@ -172,7 +172,7 @@ Vista x86/普通 x64
 
 <https://www.python.org/downloads/release/python-368/>
 
-Vista 项目建议 3.6.x, 优先用其预编译 EXE
+Vista 项目建议 3.6.x，优先用其预编译 EXE
 
 ### 030. Python 3.8.10 [官方]
 
@@ -190,7 +190,7 @@ Win7 SP1
 
 <https://github.com/adang1345/PythonVista>
 
-仅需要时; 检查依赖
+仅需要时；检查依赖
 
 ### 033. FFmpeg 官方下载索引 [官方]
 
@@ -200,13 +200,13 @@ Win7 SP1
 
 <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases>
 
-Win7+ 候选, 实测
+Win7+ 候选，实测
 
 ### 035. FFmpeg 历史版本 [第三方历史入口]
 
 <https://www.videohelp.com/software/ffmpeg/old-versions>
 
-Vista 候选; 不保证任意构建可用
+Vista 候选；不保证任意构建可用
 
 ### 036. FFmpeg Windows 32位构建 [社区]
 
@@ -222,13 +222,13 @@ Vista 候选; 不保证任意构建可用
 
 <https://www.silicondust.com/support/downloads/>
 
-缺少调谐器才用, 旧系统需找历史版
+缺少调谐器才用，旧系统需找历史版
 
 ### 163. Vista FFmpeg 旧版故障及厂商候选 [厂商案例]
 
 <https://www.jaksta.com/support/windows/kb/faq/ffmpegexe-entry-point-not-found-on-xpvista-24000084896>
 
-3.1.2 ffmpeg.exe 不代表完整代理兼容; 仍需ffprobe及实测
+3.1.2 ffmpeg.exe 不代表完整代理兼容；仍需ffprobe及实测
 
 ### 164. FFmpeg 4.3.2 等历史构建 [历史候选]
 
@@ -242,7 +242,7 @@ Vista实际兼容需验证
 
 <https://garyan2.github.io/download.html>
 
-Win7+; Vista 不用
+Win7+；Vista 不用
 
 ### 040. EPG123 历史版本 [项目]
 
@@ -292,7 +292,7 @@ Vista/7/8候选
 
 <https://github.com/Nevcairiel/LAVFilters/releases/tag/0.79.2>
 
-7/8/8.1候选; 不保证Vista
+7/8/8.1候选；不保证Vista
 
 ### 051. LAV 版本记录 [项目]
 
@@ -346,7 +346,7 @@ Vista/7候选
 
 <https://www.askvg.com/customize-windows-vista-and-7-media-center-using-media-center-studio/>
 
-不默认安装; 8+未确认
+不默认安装；8+未确认
 
 ## 光盘
 
@@ -354,7 +354,7 @@ Vista/7候选
 
 <https://support.cyberlink.com/faq/system-requirements-powerdvd-14>
 
-Vista候选, BD限制
+Vista候选，BD限制
 
 ### 059. PowerDVD 15 系统要求 [官方]
 
@@ -410,7 +410,7 @@ MCE Cinema Mode
 
 <https://www.mymovies.dk/download/windows>
 
-已弃用MCE, 不安装
+已弃用MCE，不安装
 
 ## 备用
 
@@ -466,13 +466,13 @@ Vista
 
 <https://download.windowsupdate.com/msdownload/update/software/crup/2009/11/whs-kb968349-v1-x86-chs_54135b2d62781b3d944e5932e483470044ce0198.exe>
 
-当前请求超时, 未验证二进制
+当前请求超时，未验证二进制
 
 ### 079. Power Pack 3 英文 [历史微软直链]
 
 <https://download.windowsupdate.com/msdownload/update/software/crup/2009/11/whs-kb968349-v1-x86-enu_993cf5d8f2990374e9d077ea31098ff7917e781f.exe>
 
-当前请求超时, 未验证二进制
+当前请求超时，未验证二进制
 
 ### 080. PP3 多语言原始链接 [历史资料]
 
@@ -498,7 +498,7 @@ Vista
 
 <https://mswhs.wordpress.com/2007/11/02/installing-the-connector-software-on-vista-x64/>
 
-PP3优先用正式64位Connector, 不照搬早期变通
+PP3优先用正式64位Connector，不照搬早期变通
 
 ### 086. Win8/10 使用及 Win11 升级失败案例 [案例]
 
@@ -508,7 +508,7 @@ PP3优先用正式64位Connector, 不照搬早期变通
 
 <https://forum.home-server-blog.de/viewtopic.php?p=178413>
 
-仅控制台启动, 无完整备份恢复证据
+仅控制台启动，无完整备份恢复证据
 
 ### 088. Toolkit 资料 [历史资料]
 
@@ -532,49 +532,49 @@ PP3优先用正式64位Connector, 不照搬早期变通
 
 <https://www.catalog.update.microsoft.com/Search.aspx?q=KB944289>
 
-按系统语言及适用性, 目录可能无结果
+按系统语言及适用性，目录可能无结果
 
 ### 094. 956587 PP2 [微软目录]
 
 <https://www.catalog.update.microsoft.com/Search.aspx?q=KB956587>
 
-按系统语言及适用性, 目录可能无结果
+按系统语言及适用性，目录可能无结果
 
 ### 095. 968349 PP3 [微软目录]
 
 <https://www.catalog.update.microsoft.com/Search.aspx?q=KB968349>
 
-按系统语言及适用性, 目录可能无结果
+按系统语言及适用性，目录可能无结果
 
 ### 096. 969949 Windows Search 4.0相关更新 [微软目录]
 
 <https://www.catalog.update.microsoft.com/Search.aspx?q=KB969949>
 
-按系统语言及适用性, 目录可能无结果
+按系统语言及适用性，目录可能无结果
 
 ### 097. 963032 PP2时期更新 [微软目录]
 
 <https://www.catalog.update.microsoft.com/Search.aspx?q=KB963032>
 
-按系统语言及适用性, 目录可能无结果
+按系统语言及适用性，目录可能无结果
 
 ### 098. 972421 PP2时期更新 [微软目录]
 
 <https://www.catalog.update.microsoft.com/Search.aspx?q=KB972421>
 
-按系统语言及适用性, 目录可能无结果
+按系统语言及适用性，目录可能无结果
 
 ### 099. 979453 PP3 UR1 [微软目录]
 
 <https://www.catalog.update.microsoft.com/Search.aspx?q=KB979453>
 
-按系统语言及适用性, 目录可能无结果
+按系统语言及适用性，目录可能无结果
 
 ### 100. 981089 PP3 UR2 [微软目录]
 
 <https://www.catalog.update.microsoft.com/Search.aspx?q=KB981089>
 
-按系统语言及适用性, 目录可能无结果
+按系统语言及适用性，目录可能无结果
 
 ### 160. Vista/7 PP2 MCE Connector 图文案例 [历史案例]
 
@@ -592,7 +592,7 @@ MCE专用组件
 
 <https://cdrdv2-public.intel.com/841751/ss4200ehw_whs_integration_guide.pdf>
 
-仅作OEM参考, 不通用于所有机器
+仅作OEM参考，不通用于所有机器
 
 ## WHS 2011
 
