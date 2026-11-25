@@ -1,253 +1,255 @@
-TH67+ MCE + WHS2011 下载清单及案例
+﻿TH67+ MCE + WHS2011 下载清单及案例
 
-版本: 2026-11-24
-状态: 下载入口/历史存档/参考案例, 未在本环境下载验证安装包. 仅获取适用版本. 不下载重复功能组件.
+  - 版本: 2026-11-24
+  - 状态: 下载入口/历史存档/参考案例, 未在本环境下载验证安装包.
+  - 仅获取适用版本.
+  - 不下载重复功能组件.
 
 A. MCE (Windows 8.1 x64, 已全补丁)
+========================================
 
-01 Windows 8.1 Pro with Media Center 原始介质及授权: 自备合法安装介质/Media Center Pack 密钥; 订阅入口 https://my.visualstudio.com/Downloads
+01 Windows 8.1 Pro with Media Center 原始介质及授权
 
-安装案例: https://www.eightforums.com/threads/windows-media-center-add-to-windows-8.6559/
+  - 自备合法安装介质/Media Center Pack 密钥;
+  - 订阅入口
+  https://my.visualstudio.com/Downloads
+  - 安装案例:
+  https://www.eightforums.com/threads/windows-media-center-add-to-windows-8.6559/
+  - 停售说明:
+  https://learn.microsoft.com/en-us/answers/questions/3226586/windows-8-1-%28pro%29-win-update-add-features
+  - 批量许可限制:
+  https://mskb.pkisolutions.com/kb/2793650
 
-停售说明: https://learn.microsoft.com/en-us/answers/questions/3226586/windows-8-1-%28pro%29-win-update-add-features
+02 .NET 3.5 (按需)
 
-批量许可限制: https://mskb.pkisolutions.com/kb/2793650
+  - 系统安装介质 sources\sxs, 无额外下载
 
-02 .NET 3.5 (按需): 系统安装介质 sources\sxs, 无额外下载
+03 .NET 4.8 (未安装才下载)
 
-03 .NET 4.8 (未安装才下载): https://support.microsoft.com/en-us/servicing/dotnetframework/2019/10/microsoft-net-framework-4-8-offline-installer-for-windows
+  https://support.microsoft.com/en-us/servicing/dotnetframework/2019/10/microsoft-net-framework-4-8-offline-installer-for-windows
 
-04 VC++ 运行库 (按依赖, 选择 Win8.1 兼容的旧版): https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/
+04 VC++ 运行库 (按依赖, 选择 Win8.1 兼容的旧版)
 
-05 DirectX June 2010 (按需): https://www.microsoft.com/en-us/download/details.aspx?id=8109
+  https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/
 
-06 映泰 TH67+ 驱动 (PCB 对应, 缺失才装): https://www.biostar.com.tw/
+05 DirectX June 2010 (按需)
 
-07 GTX960 425.31 (保留3D Vision) https://www.nvidia.com/Download/driverResults.aspx/145870/en-us/1000/
+  https://www.microsoft.com/en-us/download/details.aspx?id=8109
 
-或 475.14 普通影音 https://www.nvidia.com/en-us/drivers/details/228785/ (二选一)
+06 映泰 TH67+ 驱动 (PCB 对应, 缺失才装)
 
-08 Sony eHome: Win8.1 系统驱动
+  https://www.biostar.com.tw/
 
-09 HDHRProxy 项目: https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7
+07 GTX960 425.31 (保留3D Vision)
 
-发布: https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7/releases
+  https://www.nvidia.com/Download/driverResults.aspx/145870/en-us/1000/
+  - 或 475.14 普通影音
+  https://www.nvidia.com/en-us/drivers/details/228785/
+  - (二选一)
 
-10 Python 3.12.10 x64: https://www.python.org/downloads/release/python-31210/
+08 Sony eHome
 
-11 FFmpeg + ffprobe (win64 GPL static, Win7+ UCRT): https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases
+  - Win8.1 系统驱动
 
-兼容声明: https://github.com/FFmpeg-Builds/FFmpeg-Builds
+09 HDHRProxy 项目
 
-12 SiliconDust HDHomeRun (仅必要时, 旧版): https://www.silicondust.com/support/downloads/
+  https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7
+  - 发布:
+  https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7/releases
 
-13 EPG123 (仅客户端, 已有 1.8.4.3 优先): https://garyan2.github.io/download.html
+10 Python 3.12.10 x64
 
-https://github.com/garyan2/epg123/releases
+  https://www.python.org/downloads/release/python-31210/
 
-安装: https://garyan2.github.io/install.html
+11 FFmpeg + ffprobe (win64 GPL static, Win7+ UCRT)
 
-导入: https://garyan2.github.io/import.html?server=none
+  https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases
+  - 兼容声明:
+  https://github.com/FFmpeg-Builds/FFmpeg-Builds
 
-定时: https://garyan2.github.io/task.html
+12 SiliconDust HDHomeRun (仅必要时, 旧版)
 
-Win8.1 实际故障案例: https://github.com/garyan2/epg123/discussions/15
+  https://www.silicondust.com/support/downloads/
 
-14 epg.pw 数据: https://epg.pw/xmltv.html?lang=zh-hans
+13 EPG123 (仅客户端, 已有 1.8.4.3 优先)
 
-https://epg.pw/xmltv/epg_CN.xml.gz
+  https://garyan2.github.io/download.html
+  https://github.com/garyan2/epg123/releases
+  - 安装:
+  https://garyan2.github.io/install.html
+  - 导入:
+  https://garyan2.github.io/import.html?server=none
+  - 定时:
+  https://garyan2.github.io/task.html
+  - Win8.1 实际故障案例:
+  https://github.com/garyan2/epg123/discussions/15
 
-https://epg.pw/xmltv/epg_HK.xml.gz
+14 epg.pw 数据
 
-https://epg.pw/xmltv/epg_TW.xml.gz
+  https://epg.pw/xmltv.html?lang=zh-hans
+  https://epg.pw/xmltv/epg_CN.xml.gz
+  https://epg.pw/xmltv/epg_HK.xml.gz
+  https://epg.pw/xmltv/epg_TW.xml.gz
 
-15 LAV Filters 0.79.2: https://github.com/Nevcairiel/LAVFilters/releases/tag/0.79.2
+15 LAV Filters 0.79.2
 
-16 Codec Tweak Tool: https://www.codecguide.com/download_other.htm
+  https://github.com/Nevcairiel/LAVFilters/releases/tag/0.79.2
 
-17 WMP Tag Plus (按需): https://bmproductions.fixnum.org/wmptagplus/
+16 Codec Tweak Tool
 
-兼容说明: https://bmproductions.fixnum.org/wiki/FAQ_%28WMP_Tag_Plus%29
+  https://www.codecguide.com/download_other.htm
 
-18 MediaInfo (选择旧系统兼容构建): https://mediaarea.net/en/MediaInfo/Download/Windows
+17 WMP Tag Plus (按需)
 
-19 GraphStudioNext (诊断时安装或便携使用): https://github.com/cplussharp/graph-studio-next/releases
+  https://bmproductions.fixnum.org/wmptagplus/
+  - 兼容说明:
+  https://bmproductions.fixnum.org/wiki/FAQ_%28WMP_Tag_Plus%29
 
-20 PowerDVD 15 Ultra 或支持MCE的OEM: 原厂光驱软件光盘或已有授权安装包; 无确认可公开取得的完整旧版授权包.
+18 MediaInfo (选择旧系统兼容构建)
 
-官方系统要求: https://support.cyberlink.com/cn/faq/system-requirements-powerdvd-15
+  https://mediaarea.net/en/MediaInfo/Download/Windows
 
-官方补丁及支持: https://www.cyberlink.com/prog/support/cs/
+19 GraphStudioNext (诊断时安装或便携使用)
 
-原版说明书 (Cinema Mode 与 MCE 集成): https://download.cyberlink.com/ftpdload/user_guide/powerdvd/15/PowerDVD_ENU.pdf
+  https://github.com/cplussharp/graph-studio-next/releases
 
-3D取消说明: https://support.cyberlink.com/faq/3d-playback-no-longer-supported-powerdvd
+20 PowerDVD 15 Ultra 或支持MCE的OEM
 
-21 My Movies 4.07: https://www.mymovies.dk/download/windows-7-or-8-media-center.aspx
+  - 原厂光驱软件光盘或已有授权安装包;
+  - 无确认可公开取得的完整旧版授权包.
+  - 官方系统要求:
+  https://support.cyberlink.com/cn/faq/system-requirements-powerdvd-15
+  - 官方补丁及支持:
+  https://www.cyberlink.com/prog/support/cs/
+  - 原版说明书 (Cinema Mode 与 MCE 集成):
+  https://download.cyberlink.com/ftpdload/user_guide/powerdvd/15/PowerDVD_ENU.pdf
+  - 3D取消说明:
+  https://support.cyberlink.com/faq/3d-playback-no-longer-supported-powerdvd
 
-集成说明: https://www.mymovies.dk/how-to/written-documentation.aspx?Page=Frequently+Asked+Questions
+21 My Movies 4.07
 
-版本记录: https://www.mymovies.dk/download/windows-7-or-8-media-center/changelog.aspx
+  https://www.mymovies.dk/download/windows-7-or-8-media-center.aspx
+  - 集成说明:
+  https://www.mymovies.dk/how-to/written-documentation.aspx?Page=Frequently+Asked+Questions
+  - 版本记录:
+  https://www.mymovies.dk/download/windows-7-or-8-media-center/changelog.aspx
 
-22 UltraISO: https://ultraiso.com/download.html (不装虚拟驱动, Win8.1可原生挂载)
+22 UltraISO
 
-23 Virtual CloneDrive (仅自动挂载需求): https://www.elby.ch/products/vcd.html
+  https://ultraiso.com/download.html
+  - (不装虚拟驱动, Win8.1可原生挂载)
 
-24 ffdshow (按需, 不与LAV重复): https://ffdshow-tryout.sourceforge.net/
+23 Virtual CloneDrive (仅自动挂载需求)
 
-25 Media Control (按需且8.1需验证): https://sourceforge.net/projects/mediacontrolmce/
+  https://www.elby.ch/products/vcd.html
 
-26 Kodi 20.5 x64 (备用): https://mirrors.kodi.tv/releases/windows/win64/kodi-20.5-Nexus-x64.exe
+24 ffdshow (按需, 不与LAV重复)
 
-历史目录: https://mirrors.kodi.tv/releases/windows/win64/
+  https://ffdshow-tryout.sourceforge.net/
 
-兼容性: https://kodi.wiki/view/Windows
+25 Media Control (按需且8.1需验证)
 
-27 IPTV Simple Client: Kodi对应主版本内置官方插件库; https://kodi.wiki/view/Add-on:IPTV_Simple_Client
+  https://sourceforge.net/projects/mediacontrolmce/
 
-28 WHS Connector: 从已更新服务器下载 http://WHS2011/connect (替换服务器名)
+26 Kodi 20.5 x64 (备用)
+
+  https://mirrors.kodi.tv/releases/windows/win64/kodi-20.5-Nexus-x64.exe
+  - 历史目录:
+  https://mirrors.kodi.tv/releases/windows/win64/
+  - 兼容性:
+  https://kodi.wiki/view/Windows
+
+27 IPTV Simple Client
+
+  - Kodi对应主版本内置官方插件库;
+  https://kodi.wiki/view/Add-on:IPTV_Simple_Client
+
+28 WHS Connector
+
+  - 从已更新服务器下载
+  http://WHS2011/connect
+  - (替换服务器名)
 
 B. WHS2011
+========================================
 
-WHS2011 x64 服务端 ISO、客户端恢复 ISO: 自备合法原始介质; 原版名称和 SHA1 见完整教程第二部分.
-
-KB2757011 | 必需 | WHS2011 UR4 服务端
-
-https://download.windowsupdate.com/msdownload/update/software/uprl/2012/12/windows6.1-kb2757011-x64_d01351ef77faa57aff72b862902b847155f7da52.cab
-
-SHA1: d01351ef77faa57aff72b862902b847155f7da52
-https://www.catalog.update.microsoft.com/Search.aspx?q=KB2757011
-
-KB2934953 | UEFI 分支 | 安装 KB2781272 后的备份修复
-
-https://download.windowsupdate.com/c/msdownload/update/software/updt/2014/05/windows6.1-kb2934953-x64_48c9d78170f88ac026d52ad88f9d0256198a5d93.cab
-
-SHA1: 48c9d78170f88ac026d52ad88f9d0256198a5d93
-https://www.catalog.update.microsoft.com/Search.aspx?q=KB2934953
-
-KB2885314 | 可选 | IE11 RWA 404 修复
-
-https://download.windowsupdate.com/d/msdownload/update/software/updt/2013/11/windows6.1-kb2885314-x64_68f199c804cd65410b9ffa9322fd2958939da433.cab
-
-SHA1: 68f199c804cd65410b9ffa9322fd2958939da433
-https://www.catalog.update.microsoft.com/Search.aspx?q=KB2885314
-
-KB4490628 | 按需 | Server 2008 R2 SP1 服务堆栈
-
-https://download.windowsupdate.com/c/msdownload/update/software/secu/2019/03/windows6.1-kb4490628-x64_d3de52d6987f7c8bdc2c015dca69eac96047c76e.msu
-
-SHA1: d3de52d6987f7c8bdc2c015dca69eac96047c76e
-https://www.catalog.update.microsoft.com/Search.aspx?q=KB4490628
-
-KB4474419 | 按需 | SHA-2 签名支持 v3
-
-https://download.windowsupdate.com/c/msdownload/update/software/secu/2019/09/windows6.1-kb4474419-v3-x64_b5614c6cea5cb4e198717789633dca16308ef79c.msu
-
-SHA1: b5614c6cea5cb4e198717789633dca16308ef79c
-https://www.catalog.update.microsoft.com/Search.aspx?q=KB4474419
-
-KB2757014 | 客户端 | UR4 客户端组件 由服务端分发
-
-https://www.catalog.update.microsoft.com/Search.aspx?q=KB2757014
-
-KB2781272 | 必需-现代PC | 服务端 UEFI/GPT 热修复; 存档未验证
-
-https://web.archive.org/web/20130910201028/http://hotfixv4.microsoft.com/WHS%202011/latest/KB2781272/6.1.8800.16402/free/459525_intl_x64_zip.exe
-
-https://learn.microsoft.com/en-us/answers/questions/4070685/looking-for-this-kb2781272
-
-KB2781278 | 客户端 | UEFI/GPT 客户端组件; 核对服务端分发
-
-https://mskb.pkisolutions.com/kb/2781278
-
-KB2934950 | 非UEFI分支 | 未安装 KB2781272 时的备份修复
-
-https://www.catalog.update.microsoft.com/Search.aspx?q=KB2934950
+  - WHS2011 x64 服务端 ISO、客户端恢复 ISO: 自备合法原始介质;
+  - 原版名称和 SHA1 见完整教程第二部分.
+  - KB2757011 | 必需 | WHS2011 UR4 服务端
+  https://download.windowsupdate.com/msdownload/update/software/uprl/2012/12/windows6.1-kb2757011-x64_d01351ef77faa57aff72b862902b847155f7da52.cab
+  - SHA1: d01351ef77faa57aff72b862902b847155f7da52
+  https://www.catalog.update.microsoft.com/Search.aspx?q=KB2757011
+  - KB2934953 | UEFI 分支 | 安装 KB2781272 后的备份修复
+  https://download.windowsupdate.com/c/msdownload/update/software/updt/2014/05/windows6.1-kb2934953-x64_48c9d78170f88ac026d52ad88f9d0256198a5d93.cab
+  - SHA1: 48c9d78170f88ac026d52ad88f9d0256198a5d93
+  https://www.catalog.update.microsoft.com/Search.aspx?q=KB2934953
+  - KB2885314 | 可选 | IE11 RWA 404 修复
+  https://download.windowsupdate.com/d/msdownload/update/software/updt/2013/11/windows6.1-kb2885314-x64_68f199c804cd65410b9ffa9322fd2958939da433.cab
+  - SHA1: 68f199c804cd65410b9ffa9322fd2958939da433
+  https://www.catalog.update.microsoft.com/Search.aspx?q=KB2885314
+  - KB4490628 | 按需 | Server 2008 R2 SP1 服务堆栈
+  https://download.windowsupdate.com/c/msdownload/update/software/secu/2019/03/windows6.1-kb4490628-x64_d3de52d6987f7c8bdc2c015dca69eac96047c76e.msu
+  - SHA1: d3de52d6987f7c8bdc2c015dca69eac96047c76e
+  https://www.catalog.update.microsoft.com/Search.aspx?q=KB4490628
+  - KB4474419 | 按需 | SHA-2 签名支持 v3
+  https://download.windowsupdate.com/c/msdownload/update/software/secu/2019/09/windows6.1-kb4474419-v3-x64_b5614c6cea5cb4e198717789633dca16308ef79c.msu
+  - SHA1: b5614c6cea5cb4e198717789633dca16308ef79c
+  https://www.catalog.update.microsoft.com/Search.aspx?q=KB4474419
+  - KB2757014 | 客户端 | UR4 客户端组件 由服务端分发
+  https://www.catalog.update.microsoft.com/Search.aspx?q=KB2757014
+  - KB2781272 | 必需-现代PC | 服务端 UEFI/GPT 热修复;
+  - 存档未验证
+  https://web.archive.org/web/20130910201028/http://hotfixv4.microsoft.com/WHS%202011/latest/KB2781272/6.1.8800.16402/free/459525_intl_x64_zip.exe
+  https://learn.microsoft.com/en-us/answers/questions/4070685/looking-for-this-kb2781272
+  - KB2781278 | 客户端 | UEFI/GPT 客户端组件;
+  - 核对服务端分发
+  https://mskb.pkisolutions.com/kb/2781278
+  - KB2934950 | 非UEFI分支 | 未安装 KB2781272 时的备份修复
+  https://www.catalog.update.microsoft.com/Search.aspx?q=KB2934950
 
 C. WHS2011 参考资料及案例 (详细适用范围见教程第二部分)
+========================================
 
-https://techcommunity.microsoft.com/blog/SBS/client-connector-availability-with-windows-home-server-small-business-server-and/399033
-
-https://satsumahomeserver.com/blog/620
-
-https://learn.microsoft.com/en-us/lifecycle/products/windows-home-server-2011
-
-https://my.visualstudio.com/Downloads
-
-https://thecollectionbook.info/windows/home-server-2011/278
-
-https://files.rg-adguard.net/file/6aad1214-b56d-3f6d-d495-d4dcf4edd9e1
-
-https://www.groovypost.com/howto/install-windows-home-server-2011-connect-client/
-
-https://www.pcworld.com/article/491760/windows_home_server_2011_what_it_is_and_how_to_use_it.html
-
-https://coupeville.nl/2011/07/23/server-backups-in-windows-home-server-2011/
-
-https://mskb.pkisolutions.com/kb/2757011
-
-https://mskb.pkisolutions.com/kb/2757014
-
-https://mskb.pkisolutions.com/kb/2781272
-
-https://learn.microsoft.com/en-us/answers/questions/4070685/looking-for-this-kb2781272
-
-https://forums.wsusoffline.net/viewtopic.php?f=6&t=9931
-
-https://mskb.pkisolutions.com/kb/2781278
-
-https://support.microsoft.com/en-gb/servicing/os/windows-server/2017/01/client-backup-fails-on-a-computer-that-is-connected-to-a-windows-based-server-that-has-a-uefi-hotfix
-
-https://mskb.pkisolutions.com/kb/2934950
-
-https://mskb.pkisolutions.com/kb/4490628
-
-https://support.microsoft.com/zh-cn/topic/windows-server-2008-r2-windows-7-%E5%92%8C-windows-server-2008-%E7%9A%84-sha-2-%E4%BB%A3%E7%A0%81%E7%AD%BE%E5%90%8D%E6%94%AF%E6%8C%81%E6%9B%B4%E6%96%B0-2019-%E5%B9%B4-9-%E6%9C%88-23-%E6%97%A5-84a8aad5-d8d9-2d5c-6d78-34f9aa5f8339
-
-https://mskb.pkisolutions.com/kb/2885314
-
-https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/a64e55aa-1152-48e4-8206-edd96444e7f7
-
-https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing
-
-https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3
-
-http://WHS2011/connect
-
-http://服务器IP/connect
-
-https://www.youtube.com/watch?v=jXvA6h5EC5E
-
-https://forum.home-server-blog.de/viewtopic.php?start=15&t=23262
-
-https://www.reddit.com/r/WindowsServer/comments/1ic9api/win11_on_whs_fail_backup_nas/
-
-https://forum.home-server-blog.de/viewtopic.php?t=25529
-
-https://forum.home-server-blog.de/viewtopic.php?t=24687
-
-https://learn.microsoft.com/en-us/answers/questions/90989/whs-2011-clients-offline-certificate-issue-how-to
-
-https://forum.home-server-blog.de/viewtopic.php?p=178398
-
-https://sbsland.me/2022/10/03/windows-10-update-1903-und-der-essentials-connector-fix/
-
-https://techcommunity.microsoft.com/blog/sbs/windows-10-1903-feature-update-breaks-the-client-connector/726834/
-
-https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-10-11-deprecation-in-windows
-
-https://www.veeam.com/products/free/microsoft-windows.html
-
-https://helpcenter.veeam.com/docs/agentforwindows/userguide/system_requirements.html
-
-https://helpcenter.veeam.com/docs/agentforwindows/userguide/backup_job_target.html
-
-https://helpcenter.veeam.com/docs/agentforwindows/userguide/backup_job_share.html
-
-https://helpcenter.veeam.com/docs/agentforwindows/userguide/baremetal_share.html
-
-https://davescomputertips.com/the-windows-home-server-2011-dashboard-computers-and-backup-tab/
-
-https://learn.microsoft.com/en-us/answers/questions/2576535/backup-to-windows-home-server-2011-hotfix-kb278127?page=5
-
-https://www.youtube.com/watch?v=5MNRMsjdzqI
+  https://techcommunity.microsoft.com/blog/SBS/client-connector-availability-with-windows-home-server-small-business-server-and/399033
+  https://satsumahomeserver.com/blog/620
+  https://learn.microsoft.com/en-us/lifecycle/products/windows-home-server-2011
+  https://my.visualstudio.com/Downloads
+  https://thecollectionbook.info/windows/home-server-2011/278
+  https://files.rg-adguard.net/file/6aad1214-b56d-3f6d-d495-d4dcf4edd9e1
+  https://www.groovypost.com/howto/install-windows-home-server-2011-connect-client/
+  https://www.pcworld.com/article/491760/windows_home_server_2011_what_it_is_and_how_to_use_it.html
+  https://coupeville.nl/2011/07/23/server-backups-in-windows-home-server-2011/
+  https://mskb.pkisolutions.com/kb/2757011
+  https://mskb.pkisolutions.com/kb/2757014
+  https://mskb.pkisolutions.com/kb/2781272
+  https://learn.microsoft.com/en-us/answers/questions/4070685/looking-for-this-kb2781272
+  https://forums.wsusoffline.net/viewtopic.php?f=6&t=9931
+  https://mskb.pkisolutions.com/kb/2781278
+  https://support.microsoft.com/en-gb/servicing/os/windows-server/2017/01/client-backup-fails-on-a-computer-that-is-connected-to-a-windows-based-server-that-has-a-uefi-hotfix
+  https://mskb.pkisolutions.com/kb/2934950
+  https://mskb.pkisolutions.com/kb/4490628
+  https://support.microsoft.com/zh-cn/topic/windows-server-2008-r2-windows-7-%E5%92%8C-windows-server-2008-%E7%9A%84-sha-2-%E4%BB%A3%E7%A0%81%E7%AD%BE%E5%90%8D%E6%94%AF%E6%8C%81%E6%9B%B4%E6%96%B0-2019-%E5%B9%B4-9-%E6%9C%88-23-%E6%97%A5-84a8aad5-d8d9-2d5c-6d78-34f9aa5f8339
+  https://mskb.pkisolutions.com/kb/2885314
+  https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/a64e55aa-1152-48e4-8206-edd96444e7f7
+  https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing
+  https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3
+  http://WHS2011/connect
+  http://服务器IP/connect
+  https://www.youtube.com/watch?v=jXvA6h5EC5E
+  https://forum.home-server-blog.de/viewtopic.php?start=15&t=23262
+  https://www.reddit.com/r/WindowsServer/comments/1ic9api/win11_on_whs_fail_backup_nas/
+  https://forum.home-server-blog.de/viewtopic.php?t=25529
+  https://forum.home-server-blog.de/viewtopic.php?t=24687
+  https://learn.microsoft.com/en-us/answers/questions/90989/whs-2011-clients-offline-certificate-issue-how-to
+  https://forum.home-server-blog.de/viewtopic.php?p=178398
+  https://sbsland.me/2022/10/03/windows-10-update-1903-und-der-essentials-connector-fix/
+  https://techcommunity.microsoft.com/blog/sbs/windows-10-1903-feature-update-breaks-the-client-connector/726834/
+  https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-10-11-deprecation-in-windows
+  https://www.veeam.com/products/free/microsoft-windows.html
+  https://helpcenter.veeam.com/docs/agentforwindows/userguide/system_requirements.html
+  https://helpcenter.veeam.com/docs/agentforwindows/userguide/backup_job_target.html
+  https://helpcenter.veeam.com/docs/agentforwindows/userguide/backup_job_share.html
+  https://helpcenter.veeam.com/docs/agentforwindows/userguide/baremetal_share.html
+  https://davescomputertips.com/the-windows-home-server-2011-dashboard-computers-and-backup-tab/
+  https://learn.microsoft.com/en-us/answers/questions/2576535/backup-to-windows-home-server-2011-hotfix-kb278127?page=5
+  https://www.youtube.com/watch?v=5MNRMsjdzqI
