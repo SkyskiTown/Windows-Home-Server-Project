@@ -1,105 +1,214 @@
 ﻿Windows Home Server 2011 x64 部署教程
+
 目标: Vista SP2 / 7 SP1 / 8 / 8.1 / 10 / 11
 版本: 2026-11-24
 
 0. 兼容性与部署原则
-Vista SP2 (x86/x64)、7、8、8.1: 原生 Connector。Windows 10 RTM: 微软曾明确验证安装、连接、备份和恢复均可用; 后续版本需测试。Windows 11 x64: SMB 2.1 共享可用, Connector 非官方, 不保证备份/裸机恢复; 不以安装成功作为验收。ARM64 不假定兼容旧 Connector。现代客户端无法使用 WHS 原生备份时, 改用 Veeam Agent Free 保存到独立 SMB 共享, 不重复运行两套备份任务。Veeam 不会进入 WHS Dashboard 的客户端备份列表。
+
+Vista SP2 (x86/x64)、7、8、8.1: 原生 Connector. Windows 10 RTM: 微软曾明确验证安装、连接、备份和恢复均可用; 后续版本需测试. Windows 11 x64: SMB 2.1 共享可用, Connector 非官方, 不保证备份/裸机恢复; 不以安装成功作为验收. ARM64 不假定兼容旧 Connector.
+
+现代客户端无法使用 WHS 原生备份时, 改用 Veeam Agent Free 保存到独立 SMB 共享, 不重复运行两套备份任务. Veeam 不会进入 WHS Dashboard 的客户端备份列表.
+
 微软官方兼容矩阵: https://techcommunity.microsoft.com/blog/SBS/client-connector-availability-with-windows-home-server-small-business-server-and/399033
+
 Vista/7 原始兼容列表转录: https://satsumahomeserver.com/blog/620
+
 生命周期: https://learn.microsoft.com/en-us/lifecycle/products/windows-home-server-2011
-WHS 2011 最多 10 台 Connector 客户端。停止支持的系统限制在可信局域网, 不开放公网 RWA/RDP/SMB, 不关闭防火墙, 不为兼容性默认开启 SMB1、来宾登录或旧 TLS。
+
+WHS 2011 最多 10 台 Connector 客户端. 停止支持的系统限制在可信局域网, 不开放公网 RWA/RDP/SMB, 不关闭防火墙, 不为兼容性默认开启 SMB1、来宾登录或旧 TLS.
 
 1. 准备安装介质
-使用有授权的 WHS 2011 RTM x64 安装 DVD 或 ISO, 不是 WHS v1、SBS 2011 Essentials 或 Server 2012 Essentials。微软订阅历史下载入口 (能否获得取决于账号和库存): https://my.visualstudio.com/Downloads
+
+使用有授权的 WHS 2011 RTM x64 安装 DVD 或 ISO, 不是 WHS v1、SBS 2011 Essentials 或 Server 2012 Essentials. 微软订阅历史下载入口 (能否获得取决于账号和库存): https://my.visualstudio.com/Downloads
+
 英文服务端 ISO: en_server_install_disc_windows_home_server_2011_x64_dvd_658487.iso
 SHA1: A01A33EB26DE2A3E91C9C0371B549977173725F3
 英文客户端恢复 ISO: en_client_restore_disc_windows_home_server_2011_x86_x64_cd_658475.iso
 SHA1: 86B6F394B232230D1F9A4097B24757F9A12C7FC4
 镜像历史元数据 (非官方下载): https://thecollectionbook.info/windows/home-server-2011/278
+
 https://files.rg-adguard.net/file/6aad1214-b56d-3f6d-d495-d4dcf4edd9e1
-中文可选原版为香港或台湾繁体版本; 同一语言不同镜像须分别核对哈希。无已确认的简体中文版原版下载。
-现代电脑用 PowerShell Get-FileHash -Algorithm SHA1 -LiteralPath '路径' 检查; 旧 Windows 可使用 certutil -hashfile 文件路径 SHA1。
-光盘用 UltraISO 刻录 ISO; 虚拟机可直接挂载 ISO。准备兼容 Server 2008 R2 x64 的存储及网卡驱动 (按实际硬件取得), 不把现代 Win11 驱动直接装入 WHS。
+
+中文可选原版为香港或台湾繁体版本; 同一语言不同镜像须分别核对哈希. 无已确认的简体中文版原版下载.
+
+现代电脑用 PowerShell Get-FileHash -Algorithm SHA1 -LiteralPath '路径' 检查; 旧 Windows 可使用 certutil -hashfile 文件路径 SHA1.
+
+光盘用 UltraISO 刻录 ISO; 虚拟机可直接挂载 ISO. 准备兼容 Server 2008 R2 x64 的存储及网卡驱动 (按实际硬件取得), 不把现代 Win11 驱动直接装入 WHS.
 
 2. 安装服务端
-2.1 物理机: 使用单独空白系统盘 (建议 >=160GB, 4GB RAM 或以上; 2GB 为最低要求), 先断开存有数据的硬盘。优先使用有兼容驱动的 SATA/AHCI 或虚拟 SATA 控制器。安装会清除目标盘数据。
-2.2 如果在飞牛 OS 的 i9 NAS 内运行 WHS 2011, 推荐 x86-64 虚拟机, 2-4 vCPU, 4-8GB RAM, 160-200GB 系统虚拟盘, 另加数据虚拟盘。用 BIOS/Legacy 虚拟固件作为保守起点, 虚拟网卡选有 Server 2008 R2 驱动的型号, 桥接到可信 LAN, 让客户机可直接访问服务器。不要把同一物理硬盘同时交给宿主与虚拟机写入。若 D400 作为服务器, 先验证 x64 驱动及无头安装方案, 2GB 内存仅适合轻负载。
-2.3 从 DVD 启动, 选择全新安装, 完成磁盘选择、地区、服务器名 (示例 WHS2011)、管理员密码、产品密钥和时间设置。保留工作组配置, 不使用域加入补丁。完成后用 DHCP 地址保留固定服务器 IP (示例 192.168.1.20)。确认网卡与本地 Dashboard 能正常工作。
-2.4 对数据盘使用 GPT + NTFS (大于 2TB 必须考虑 GPT)。Dashboard -> Server Folders and Hard Drives 中移动共享文件夹和 Client Computer Backups 到预定数据盘, 不直接搬动正在运行的备份数据库。不使用 WHS v1 的 Drive Extender。宿主 RAID/镜像不是备份; 原生 WHS 服务端备份有约 2TB 旧式限制, 大数据须另行分卷/独立备份并验证恢复。
+
+2.1 物理机: 使用单独空白系统盘 (建议 >=160GB, 4GB RAM 或以上; 2GB 为最低要求), 先断开存有数据的硬盘. 优先使用有兼容驱动的 SATA/AHCI 或虚拟 SATA 控制器. 安装会清除目标盘数据.
+
+2.2 如果在飞牛 OS 的 i9 NAS 内运行 WHS 2011, 推荐 x86-64 虚拟机, 2-4 vCPU, 4-8GB RAM, 160-200GB 系统虚拟盘, 另加数据虚拟盘. 用 BIOS/Legacy 虚拟固件作为保守起点, 虚拟网卡选有 Server 2008 R2 驱动的型号, 桥接到可信 LAN, 让客户机可直接访问服务器.
+
+不要把同一物理硬盘同时交给宿主与虚拟机写入. 若 D400 作为服务器, 先验证 x64 驱动及无头安装方案, 2GB 内存仅适合轻负载.
+
+2.3 从 DVD 启动, 选择全新安装, 完成磁盘选择、地区、服务器名 (示例 WHS2011)、管理员密码、产品密钥和时间设置. 保留工作组配置, 不使用域加入补丁. 完成后用 DHCP 地址保留固定服务器 IP (示例 192.168.1.20). 确认网卡与本地 Dashboard 能正常工作.
+
+2.4 对数据盘使用 GPT + NTFS (大于 2TB 必须考虑 GPT). Dashboard -> Server Folders and Hard Drives 中移动共享文件夹和 Client Computer Backups 到预定数据盘, 不直接搬动正在运行的备份数据库.
+
+不使用 WHS v1 的 Drive Extender. 宿主 RAID/镜像不是备份; 原生 WHS 服务端备份有约 2TB 旧式限制, 大数据须另行分卷/独立备份并验证恢复.
+
 安装图文: https://www.groovypost.com/howto/install-windows-home-server-2011-connect-client/
+
 https://www.pcworld.com/article/491760/windows_home_server_2011_what_it_is_and_how_to_use_it.html
+
 服务端备份限制案例: https://coupeville.nl/2011/07/23/server-backups-in-windows-home-server-2011/
 
 3. 服务端补丁
-在现代联网电脑上下载, 经签名和哈希检查后复制到 WHS。WHS2011/02_Downloads.csv 有已找到的原始地址和目录入口; 历史链接可失效, 不把其他产品的同名热修复安装到 WHS。WHS2011/03_Download-Patches.ps1 只尝试 Microsoft 更新 CDN 上有预期 SHA1 的文件, 不运行安装包。
-先创建虚拟机快照或离线系统备份。管理员 CMD 使用 dism /online /get-packages 查看现有补丁。已安装/被取代的补丁跳过。MSU 双击或 wusa.exe "完整路径.msu" /norestart; CAB 用 dism /online /add-package /packagepath:"完整路径.cab" /norestart。检查退出状态和 CBS.log, 不强行绕过适用性。每个阶段重启, 再继续。
-3.1 KB2757011 (UR4, 服务端) 必装。UR1/2/3 不重复安装。KB2757014 是 UR4 客户端更新, 通常由服务端自动分发, 不当作独立服务端补丁执行。
+
+在现代联网电脑上下载, 经签名和哈希检查后复制到 WHS. WHS2011/02_Downloads.csv 有已找到的原始地址和目录入口; 历史链接可失效, 不把其他产品的同名热修复安装到 WHS. WHS2011/03_Download-Patches.ps1 只尝试 Microsoft 更新 CDN 上有预期 SHA1 的文件, 不运行安装包.
+
+先创建虚拟机快照或离线系统备份. 管理员 CMD 使用 dism /online /get-packages 查看现有补丁. 已安装/被取代的补丁跳过. MSU 双击或 wusa.exe "完整路径.msu" /norestart; CAB 用 dism /online /add-package /packagepath:"完整路径.cab" /norestart.
+
+检查退出状态和 CBS.log, 不强行绕过适用性. 每个阶段重启, 再继续.
+
+3.1 KB2757011 (UR4, 服务端) 必装. UR1/2/3 不重复安装. KB2757014 是 UR4 客户端更新, 通常由服务端自动分发, 不当作独立服务端补丁执行.
+
 KB2757011: https://mskb.pkisolutions.com/kb/2757011
+
 KB2757014: https://mskb.pkisolutions.com/kb/2757014
-3.2 为 UEFI/GPT 客户端准备 KB2781272 服务端热修复; 提取原始 Microsoft 自解压包里的 Windows6.1-KB2781272-x64.msu, 核对签名与适用产品后安装, 重启。它不包含在 UR4 中。KB2781278 是客户端对应更新, 核对 Connector 分发及必要时按 KB 原始指导处理。若无法获取经验证的 KB2781272, 不宣称已具备 GPT/UEFI 原生备份能力, 暂用独立备份。
+
+3.2 为 UEFI/GPT 客户端准备 KB2781272 服务端热修复; 提取原始 Microsoft 自解压包里的 Windows6.1-KB2781272-x64.msu, 核对签名与适用产品后安装, 重启. 它不包含在 UR4 中. KB2781278 是客户端对应更新, 核对 Connector 分发及必要时按 KB 原始指导处理.
+
+若无法获取经验证的 KB2781272, 不宣称已具备 GPT/UEFI 原生备份能力, 暂用独立备份.
+
 KB2781272 说明: https://mskb.pkisolutions.com/kb/2781272
+
 原始热修复存档线索: https://learn.microsoft.com/en-us/answers/questions/4070685/looking-for-this-kb2781272
+
 历史论坛: https://forums.wsusoffline.net/viewtopic.php?f=6&t=9931
+
 KB2781278: https://mskb.pkisolutions.com/kb/2781278
-3.3 已安装 KB2781272 的分支使用 KB2934953 修复某些 .NET 更新导致的客户端备份失败; 未安装 UEFI 热修复的分支使用 KB2934950。不要将两者作为必须连续安装的补丁。
+
+3.3 已安装 KB2781272 的分支使用 KB2934953 修复某些 .NET 更新导致的客户端备份失败; 未安装 UEFI 热修复的分支使用 KB2934950. 不要将两者作为必须连续安装的补丁.
+
 https://support.microsoft.com/en-gb/servicing/os/windows-server/2017/01/client-backup-fails-on-a-computer-that-is-connected-to-a-windows-based-server-that-has-a-uefi-hotfix
+
 https://mskb.pkisolutions.com/kb/2934950
-3.4 如需后期 Server 2008 R2 SP1 更新, 补齐适用的服务堆栈 KB4490628 和 SHA-2 KB4474419 v3 (先 SSU, 再 SHA-2, 重启; 若已有后续取代包则不降级)。继续补齐适用的历史安全更新, 不把这两个补丁视为全补丁。
+
+3.4 如需后期 Server 2008 R2 SP1 更新, 补齐适用的服务堆栈 KB4490628 和 SHA-2 KB4474419 v3 (先 SSU, 再 SHA-2, 重启; 若已有后续取代包则不降级). 继续补齐适用的历史安全更新, 不把这两个补丁视为全补丁.
+
 https://mskb.pkisolutions.com/kb/4490628
+
 https://support.microsoft.com/zh-cn/topic/windows-server-2008-r2-windows-7-%E5%92%8C-windows-server-2008-%E7%9A%84-sha-2-%E4%BB%A3%E7%A0%81%E7%AD%BE%E5%90%8D%E6%94%AF%E6%8C%81%E6%9B%B4%E6%96%B0-2019-%E5%B9%B4-9-%E6%9C%88-23-%E6%97%A5-84a8aad5-d8d9-2d5c-6d78-34f9aa5f8339
-3.5 KB2885314 为 IE11 访问 RWA 的历史兼容修复, 不需要 RWA 则略过; 不开放公网。
+
+3.5 KB2885314 为 IE11 访问 RWA 的历史兼容修复, 不需要 RWA 则略过; 不开放公网.
+
 https://mskb.pkisolutions.com/kb/2885314
 
 4. 配置共享与 SMB
-Dashboard -> Users 添加每个家庭用户, 使用非空密码。Server Folders and Hard Drives 创建/配置 Music, Pictures, Videos, Recorded TV, Software 和按需单独的 ModernBackup-PCNAME 共享, 为对应账户设置最小读写权限, 不启用 Guest。不要把 WHS 客户端备份数据库目录当通用共享使用。
-Vista 使用 SMB2.0, WHS2011 可提供 SMB2.1, 7-11 可协商 SMB2.1。现代客户端资源管理器输入 \\WHS2011\Videos, 通过 WHS2011\用户名 登录。Win10/11 PowerShell Get-SmbConnection 查看 Dialect。24H2/25H2 签名要求下应首先让服务端支持签名并使用认证账户, 不关闭客户端签名。如果连不上先排查 445/TCP、防火墙本地子网范围、名称解析、账户权限、密码、服务端 SMB2 是否开启。
+
+Dashboard -> Users 添加每个家庭用户, 使用非空密码. Server Folders and Hard Drives 创建/配置 Music, Pictures, Videos, Recorded TV, Software 和按需单独的 ModernBackup-PCNAME 共享, 为对应账户设置最小读写权限, 不启用 Guest.
+
+不要把 WHS 客户端备份数据库目录当通用共享使用.
+
+Vista 使用 SMB2.0, WHS2011 可提供 SMB2.1, 7-11 可协商 SMB2.1. 现代客户端资源管理器输入 \\WHS2011\Videos, 通过 WHS2011\用户名 登录. Win10/11 PowerShell Get-SmbConnection 查看 Dialect. 24H2/25H2 签名要求下应首先让服务端支持签名并使用认证账户, 不关闭客户端签名.
+
+如果连不上先排查 445/TCP、防火墙本地子网范围、名称解析、账户权限、密码、服务端 SMB2 是否开启.
+
 官方 SMB 版本与签名说明:
+
 https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/a64e55aa-1152-48e4-8206-edd96444e7f7
+
 https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing
+
 https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3
 
 5. 安装 Vista SP2 至 Windows 10 的 Connector
-每台电脑独立命名, 多系统分别使用不同名称 (如 TH67-VISTA, TH67-W81), 不超过 10 台。检查时间同步、同一可信网络, 先验证共享, 再安装 Connector。
-访问 http://WHS2011/connect (替换为实际服务器名), 下载服务器生成的 ComputerConnector 安装程序, 使用本地管理员权限运行; 输入服务器凭据, 按提示启用备份和 Launchpad。不要混用其他 WHS/Essentials 产品的 Connector 安装包, 不需要 SkipDomainJoin。若浏览器打不开, 先测试 http://服务器IP/connect 和名称解析, 正式安装优先用正确的服务器名称, 不绕过未知证书。保留原安装包和现有备份, 升级前卸载旧 Connector (如需要), 升级后从当前服务器重新安装并重启。
+
+每台电脑独立命名, 多系统分别使用不同名称 (如 TH67-VISTA, TH67-W81), 不超过 10 台. 检查时间同步、同一可信网络, 先验证共享, 再安装 Connector.
+
+访问 http://WHS2011/connect (替换为实际服务器名), 下载服务器生成的 ComputerConnector 安装程序, 使用本地管理员权限运行; 输入服务器凭据, 按提示启用备份和 Launchpad. 不要混用其他 WHS/Essentials 产品的 Connector 安装包, 不需要 SkipDomainJoin.
+
+若浏览器打不开, 先测试 http://服务器IP/connect 和名称解析, 正式安装优先用正确的服务器名称, 不绕过未知证书. 保留原安装包和现有备份, 升级前卸载旧 Connector (如需要), 升级后从当前服务器重新安装并重启.
+
 参考: https://www.groovypost.com/howto/install-windows-home-server-2011-connect-client/
+
 视频: https://www.youtube.com/watch?v=jXvA6h5EC5E
+
 Windows 10 Anniversary 任务目录缺失导致重装失败的修复案例: https://forum.home-server-blog.de/viewtopic.php?start=15&t=23262
-仅在卸载后确实有 Path not found 且任务计划程序残留 Windows Server 目录、磁盘上对应目录不存在时, 管理员 CMD 执行 mkdir "%SystemRoot%\System32\Tasks\Microsoft\Windows\Windows Server", 然后重新安装。不要删除任务数据库或批量清除注册表。
+
+仅在卸载后确实有 Path not found 且任务计划程序残留 Windows Server 目录、磁盘上对应目录不存在时, 管理员 CMD 执行 mkdir "%SystemRoot%\System32\Tasks\Microsoft\Windows\Windows Server", 然后重新安装.
+
+不要删除任务数据库或批量清除注册表.
 
 6. Windows 11 x64 测试流程
-先用与第5节相同的原生安装步骤, 不套用 Server 2012/2016 专用修复。不预先关闭安全功能。若失败, 运行 WHS2011/04_Diagnose.cmd 收集系统版本、网络、服务、VSS 和更新信息; 查看 %ProgramData%\Microsoft\Windows Server\Logs 中安装及备份日志, 如无则记录实际位置。Win11 管理员 PowerShell: Test-NetConnection WHS2011 -Port 445; Test-NetConnection WHS2011 -Port 80; Test-NetConnection WHS2011 -Port 443 (未启用 HTTPS 时不必开放 443)。检查服务状态、事件查看器 Application/System 和 VSS writers。若证书错误, 在可信服务器本机核对有效期、名称、指纹、链及 IIS 绑定; 不盲目信任未知证书或关闭验证。若 TLS 错误, 先确认具体协议不匹配, 不全局重开 TLS1.0/1.1; 无法安全兼容则走独立备份。
-升级前保留可恢复系统镜像和 Connector 服务配置快照 (WHS2011/05_Export-ConnectorServices.ps1, 仅导出, 不自动导入)。升级后先重新启动, 检查 Connector 服务是否消失/被禁用, 优先从服务器卸载重装 Connector (保留服务器上的历史备份记录)。如果旧任务路径故障, 按第5节处理。不要将其他设备或 Essentials 版本的服务注册表直接导入 WHS 客户端。
+
+先用与第5节相同的原生安装步骤, 不套用 Server 2012/2016 专用修复. 不预先关闭安全功能. 若失败, 运行 WHS2011/04_Diagnose.cmd 收集系统版本、网络、服务、VSS 和更新信息; 查看 %ProgramData%\Microsoft\Windows Server\Logs 中安装及备份日志, 如无则记录实际位置. Win11 管理员 PowerShell: Test-NetConnection WHS2011 -Port 445; Test-NetConnection WHS2011 -Port 80; Test-NetConnection WHS2011 -Port 443 (未启用 HTTPS 时不必开放 443).
+
+检查服务状态、事件查看器 Application/System 和 VSS writers. 若证书错误, 在可信服务器本机核对有效期、名称、指纹、链及 IIS 绑定; 不盲目信任未知证书或关闭验证. 若 TLS 错误, 先确认具体协议不匹配, 不全局重开 TLS1.0/1.1; 无法安全兼容则走独立备份.
+
+升级前保留可恢复系统镜像和 Connector 服务配置快照 (WHS2011/05_Export-ConnectorServices.ps1, 仅导出, 不自动导入). 升级后先重新启动, 检查 Connector 服务是否消失/被禁用, 优先从服务器卸载重装 Connector (保留服务器上的历史备份记录).
+
+如果旧任务路径故障, 按第5节处理. 不要将其他设备或 Essentials 版本的服务注册表直接导入 WHS 客户端.
+
 WHS 2011 真实案例: 2025-01 Win11 可以发起备份但失败: https://www.reddit.com/r/WindowsServer/comments/1ic9api/win11_on_whs_fail_backup_nas/
+
 2025-11/12 Win11 更新及 25H2 导致 Connector 失效, 有重新安装建议, 原帖未确认解决: https://forum.home-server-blog.de/viewtopic.php?t=25529
+
 2022 WHS 2011 Connector 安装失败及清理案例 (Lights-Out 恢复, 不等于 WHS 备份恢复): https://forum.home-server-blog.de/viewtopic.php?t=24687
+
 2020 WHS 2011 证书错误案例: https://learn.microsoft.com/en-us/answers/questions/90989/whs-2011-clients-offline-certificate-issue-how-to
+
 相邻产品参考, 不能直接用于 WHS: Windows Server Essentials 2016 Win11 服务注册项/证书修复案例 https://forum.home-server-blog.de/viewtopic.php?p=178398 ; 脚本原文 https://sbsland.me/2022/10/03/windows-10-update-1903-und-der-essentials-connector-fix/ ; 微软 Essentials 升级问题 https://techcommunity.microsoft.com/blog/sbs/windows-10-1903-feature-update-breaks-the-client-connector/726834/
+
 TLS 说明: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-10-11-deprecation-in-windows
 
 7. Windows 10/11 独立备份备用方案 (仅在原生失败时使用)
-在现代客户端安装与实际 Windows 版本相符的 Veeam Agent for Microsoft Windows Free, 不在 WHS 上安装 Veeam Server。下载: https://www.veeam.com/products/free/microsoft-windows.html
+
+在现代客户端安装与实际 Windows 版本相符的 Veeam Agent for Microsoft Windows Free, 不在 WHS 上安装 Veeam Server. 下载: https://www.veeam.com/products/free/microsoft-windows.html
+
 版本要求: https://helpcenter.veeam.com/docs/agentforwindows/userguide/system_requirements.html
-在 WHS Dashboard 建 ModernBackup-PCNAME 独立共享及专用非管理员账号, 限制访问范围; 确认 SMB2.1 读写和空间。Veeam Configure backup -> Entire computer -> Shared folder -> 填 UNC 和专用账户 -> 设置每日备份及保留期 -> 执行首次备份。生成 Veeam Recovery Media USB/ISO, 保存当前网卡/NVMe/RAID 驱动, 在同一 UEFI 模式测试启动、访问共享、文件及整机恢复。Win11 BitLocker 恢复密钥独立保存; 不为兼容性盲目解密系统盘或关闭 Secure Boot。旧 WHS SMB 是否满足所选 Veeam 版本需实测; 不行则使用现代 NAS 共享或独立外接备份盘。
+
+在 WHS Dashboard 建 ModernBackup-PCNAME 独立共享及专用非管理员账号, 限制访问范围; 确认 SMB2.1 读写和空间. Veeam Configure backup -> Entire computer -> Shared folder -> 填 UNC 和专用账户 -> 设置每日备份及保留期 -> 执行首次备份.
+
+生成 Veeam Recovery Media USB/ISO, 保存当前网卡/NVMe/RAID 驱动, 在同一 UEFI 模式测试启动、访问共享、文件及整机恢复. Win11 BitLocker 恢复密钥独立保存; 不为兼容性盲目解密系统盘或关闭 Secure Boot.
+
+旧 WHS SMB 是否满足所选 Veeam 版本需实测; 不行则使用现代 NAS 共享或独立外接备份盘.
+
 https://helpcenter.veeam.com/docs/agentforwindows/userguide/backup_job_target.html
+
 https://helpcenter.veeam.com/docs/agentforwindows/userguide/backup_job_share.html
+
 https://helpcenter.veeam.com/docs/agentforwindows/userguide/baremetal_share.html
 
 8. WHS 原生备份与恢复验收
-Dashboard -> Computers and Backup, 选择电脑, 配置备份范围, 勾选系统及必要启动分区; 设置备份窗口及保留期 (例如每日 14 份/每周 8 份/每月 6 份, 依空间调整)。运行 Start a backup; 确认任务成功, 无 VSS 错误。选一个包含已知内容的测试文件, 从历史备份恢复到其他目录, 用 certutil -hashfile 文件 SHA256 或 Get-FileHash 比对。再修改文件, 运行下一次备份, 验证两个版本均可恢复。
-Dashboard -> Computers and Backup -> Additional client computer backup tasks -> Tools -> Create key (插入空白 U 盘, 会清空); 或使用原版 Client Restore Disc。UEFI 补丁支持备份不代表旧恢复介质支持所有纯 UEFI、Secure Boot、NVMe/USB3 控制器。先在备用空盘/隔离 VM 实测裸机恢复和启动, 不在唯一原盘进行首次试验。无可用恢复驱动、无法启动或找不到 GPT/EFI 分区时, 将该客户端标记为未通过, 使用独立备份方案。不同硬件恢复需额外验证驱动与启动方式。
+
+Dashboard -> Computers and Backup, 选择电脑, 配置备份范围, 勾选系统及必要启动分区; 设置备份窗口及保留期 (例如每日 14 份/每周 8 份/每月 6 份, 依空间调整). 运行 Start a backup; 确认任务成功, 无 VSS 错误.
+
+选一个包含已知内容的测试文件, 从历史备份恢复到其他目录, 用 certutil -hashfile 文件 SHA256 或 Get-FileHash 比对. 再修改文件, 运行下一次备份, 验证两个版本均可恢复.
+
+Dashboard -> Computers and Backup -> Additional client computer backup tasks -> Tools -> Create key (插入空白 U 盘, 会清空); 或使用原版 Client Restore Disc. UEFI 补丁支持备份不代表旧恢复介质支持所有纯 UEFI、Secure Boot、NVMe/USB3 控制器.
+
+先在备用空盘/隔离 VM 实测裸机恢复和启动, 不在唯一原盘进行首次试验. 无可用恢复驱动、无法启动或找不到 GPT/EFI 分区时, 将该客户端标记为未通过, 使用独立备份方案. 不同硬件恢复需额外验证驱动与启动方式.
+
 恢复案例与说明: https://davescomputertips.com/the-windows-home-server-2011-dashboard-computers-and-backup-tab/
+
 https://learn.microsoft.com/en-us/answers/questions/2576535/backup-to-windows-home-server-2011-hotfix-kb278127?page=5
+
 视频: https://www.youtube.com/watch?v=5MNRMsjdzqI
-另存 WHS 自身系统/配置/客户端数据库的独立备份, 与 NAS RAID 分开, 定期验证恢复。VM 快照不能替代独立备份。
+
+另存 WHS 自身系统/配置/客户端数据库的独立备份, 与 NAS RAID 分开, 定期验证恢复. VM 快照不能替代独立备份.
 
 9. MCE 联动 (Vista/7/8/8.1)
-TH67+ 安装对应普通 WHS Connector 后, MCE 的音乐/图片/视频库添加服务器共享 UNC, 检查凭据及播放。Windows 7 可检查 WHS2011 自带 Windows Media Center Connector / TV Archive 入口; Vista/8.1 插件完整兼容性未确认, 不强行安装其他版本的组件。普通 Connector 与 MCE 专用归档组件不是一回事。不能用时保留原生共享库, 录像先写本地, 再手工复制至服务器。Win10/11 无微软原生 MCE, 不保证第三方移植版联动。Windows 8.1 已全补丁, 不重复下载 KB2919442/KB2919355。
+
+TH67+ 安装对应普通 WHS Connector 后, MCE 的音乐/图片/视频库添加服务器共享 UNC, 检查凭据及播放. Windows 7 可检查 WHS2011 自带 Windows Media Center Connector / TV Archive 入口; Vista/8.1 插件完整兼容性未确认, 不强行安装其他版本的组件.
+
+普通 Connector 与 MCE 专用归档组件不是一回事. 不能用时保留原生共享库, 录像先写本地, 再手工复制至服务器. Win10/11 无微软原生 MCE, 不保证第三方移植版联动. Windows 8.1 已全补丁, 不重复下载 KB2919442/KB2919355.
 
 10. 附件使用顺序
-01_Deployment_CN.txt: 本教程。
-WHS2011/02_Downloads.csv: 历史补丁下载清单, 包含直链/目录/说明。
-WHS2011/03_Download-Patches.ps1: 在联网 Win10/11 PowerShell 执行, 下载官方 CDN 可核对 SHA1 的文件到 Packages, 失败保留错误记录, 不自动安装。
-WHS2011/04_Diagnose.cmd: 客户端或 WHS 管理员 CMD 执行, 生成诊断日志, 不修改设置。旧版本不支持的命令会跳过或显示错误, 属正常。
-WHS2011/05_Export-ConnectorServices.ps1: 在已正常安装 Connector 的 Win10/11 上用管理员 PowerShell 执行, 保存服务名、配置及注册表导出作为升级前参考, 不自动恢复, 可能含服务账户及本机信息, 不公开分享。
-WHS2011/06_Acceptance.csv: 每台电脑记录版本、安装、备份、文件恢复、裸机恢复等结果。
-Packages: 下载补丁目标目录, 原始二进制没有随压缩包提供 (当前环境无法下载验证), WHS 安装 ISO、客户端恢复介质及授权需自行获取; Connector 从自己的服务器获取。历史下载链接不保证有效, 不使用来历不明的激活/修复程序。脚本未在真实 WHS/Windows 客户端执行测试。
+
+01_Deployment_CN.txt: 本教程.
+
+WHS2011/02_Downloads.csv: 历史补丁下载清单, 包含直链/目录/说明.
+
+WHS2011/03_Download-Patches.ps1: 在联网 Win10/11 PowerShell 执行, 下载官方 CDN 可核对 SHA1 的文件到 Packages, 失败保留错误记录, 不自动安装.
+
+WHS2011/04_Diagnose.cmd: 客户端或 WHS 管理员 CMD 执行, 生成诊断日志, 不修改设置. 旧版本不支持的命令会跳过或显示错误, 属正常.
+
+WHS2011/05_Export-ConnectorServices.ps1: 在已正常安装 Connector 的 Win10/11 上用管理员 PowerShell 执行, 保存服务名、配置及注册表导出作为升级前参考, 不自动恢复, 可能含服务账户及本机信息, 不公开分享.
+
+WHS2011/06_Acceptance.csv: 每台电脑记录版本、安装、备份、文件恢复、裸机恢复等结果.
+
+Packages: 下载补丁目标目录, 原始二进制没有随压缩包提供 (当前环境无法下载验证), WHS 安装 ISO、客户端恢复介质及授权需自行获取; Connector 从自己的服务器获取. 历史下载链接不保证有效, 不使用来历不明的激活/修复程序. 脚本未在真实 WHS/Windows 客户端执行测试.
