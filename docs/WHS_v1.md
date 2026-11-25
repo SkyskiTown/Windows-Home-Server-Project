@@ -6,7 +6,7 @@
 
 ## 1. 安装准备
 
-WHS v1 基于 Windows Server 2003 x86，与 WHS 2011 属于不同的系统。请准备有授权的安装 DVD、Connector CD 和 PC Restore CD。Lenovo D400、HP、Acer 等无头服务器应使用各自的原厂恢复介质，不要混用。
+WHS v1 基于 Windows Server 2003 x86，与 WHS 2011 属于不同的系统。安装前，请准备 Windows Home Server 安装光盘、客户端连接软件光盘（Connector CD）和计算机恢复光盘（PC Restore CD）。Lenovo D400、HP 和 Acer 等品牌家用服务器应使用对应型号的原厂恢复介质，不要混用。
 
 建议使用以下硬件配置：
 
@@ -21,11 +21,11 @@ WHS v1 基于 Windows Server 2003 x86，与 WHS 2011 属于不同的系统。请
 
 虚拟机应桥接到可信局域网。不要让飞牛 OS 与 WHS 同时写入同一物理磁盘。宿主机的 RAID 不能代替独立备份。
 
-历史镜像版本及哈希参考：<https://www.betaarchive.com/forum/viewtopic.php?t=42187>。目前没有已确认可公开获取的合法完整 ISO 直链。
+历史镜像版本及哈希参考：<https://www.betaarchive.com/forum/viewtopic.php?t=42187>。目前尚未找到经过确认的完整 ISO 下载地址。
 
 ## 2. 安装服务端
 
-1. 从 DVD 启动，选择 **New Installation**。无头服务器请按照原厂恢复向导操作，不要将 Server Reinstallation 用于全新安装。
+1. 从 DVD 启动，选择 **New Installation**。Lenovo D400 等品牌家用服务器请按照原厂恢复向导操作，不要将 Server Reinstallation 用于全新安装。
 2. 输入产品密钥、服务器名称（例如 WHSV1）、管理员密码，并设置日期与时间。
 3. 安装完成后检查系统盘、网卡及 Console。在路由器中为服务器保留 DHCP 地址。
 4. 创建系统快照或备份，再逐个连接空白数据盘。
