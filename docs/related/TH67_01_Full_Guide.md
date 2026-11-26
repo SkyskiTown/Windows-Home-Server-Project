@@ -31,11 +31,11 @@
 
 ### 2.1 连接服务器
 
-WHS v1 的客户端安装地址为 <http://WHSV1:55000>，也可以通过共享目录 `\\WHSV1\Software\Home Server Connector Software` 获取安装程序。
+WHS v1 的客户端安装地址为 `http://YOUR-SERVER-ADDRESS:55000`，也可以通过共享目录 `\\YOUR-SERVER-ADDRESS\Software\Home Server Connector Software` 获取安装程序。
 
 WHS 2011 的客户端安装地址为 <http://WHS2011/connect>。
 
-请将示例服务器名称替换为实际名称。如果同时部署两代 WHS，应为它们设置不同的计算机名称和 IP 地址。同一客户端不宜混装两代 Connector。
+请将 YOUR-SERVER-ADDRESS 替换为你的服务器名称或 IP 地址，并将 WHS2011 替换为实际的 WHS 2011 服务器名称。如果同时部署两代 WHS，应为它们设置不同的计算机名称和 IP 地址。同一客户端不宜混装两代 Connector。
 
 普通文件共享可以与独立备份工具同时使用，但无需重复运行两套整机备份任务。建议先按照第 3 节部署对应系统的 MCE，再按照第 4 节完成通用配置及服务器联动。
 
