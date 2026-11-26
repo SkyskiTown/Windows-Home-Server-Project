@@ -70,7 +70,7 @@ PP3 增加了对 Windows 7 的支持, 并改善了与 Windows Media Center 的�
 
 服务器完成更新后, 应使用服务器提供的新版 Connector 安装程序, 而不是使用 RTM 光盘中的旧版本.
 
-1. 在客户端访问 http://WHSV1:55000, 或者打开 \\WHSV1\Software\Home Server Connector Software(将 WHSV1 替换为实际服务器名称).
+1. 在客户端访问 http://YOUR-SERVER-ADDRESS:55000, 或者打开 \\YOUR-SERVER-ADDRESS\Software\Home Server Connector Software(将 YOUR-SERVER-ADDRESS 替换为你的服务器名称或 IP 地址).
 2. 将完整安装目录复制到本地, 以管理员身份运行 Setup.exe, 并输入服务器管理密码.
 3. 在 Console -> Computers & Backup 中选择客户端, 设置备份磁盘及时间窗口.
 
