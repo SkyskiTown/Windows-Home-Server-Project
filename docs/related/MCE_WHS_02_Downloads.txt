@@ -229,40 +229,49 @@ Windows Vista 无需安装此组件.
 
 影音
 
-049. LAV 0.74.1 [项目]
+049. K-Lite Codec Pack Basic 16.7.6 [Vista 历史版]
 
-资源地址: https://github.com/Nevcairiel/LAVFilters/releases/tag/0.74.1
-可在 Windows Vista、7 和 8 上尝试使用.
+资源地址: https://codecguide.com/download_kl_old2.htm
 
-050. LAV 0.79.2 [项目]
+厂商明确标注为最后兼容 Windows Vista 的版本.
 
-资源地址: https://github.com/Nevcairiel/LAVFilters/releases/tag/0.79.2
-可在 Windows 7、8 和 8.1 上尝试使用.
-在 Windows Vista 上的兼容性尚未确认.
+050. K-Lite Codec Pack Basic 20.2.0 [官方]
 
-051. LAV 0.83.0 与版本记录 [项目]
-最新正式版:https://github.com/Nevcairiel/LAVFilters/releases/tag/0.83
-0.82 起取消 DVD 硬件解码; 旧版系统及 MCE DVD 播放需测试, 0.74.1 和 0.79.2 仍保留为历史候选.
+资源地址: https://codecguide.com/download_kl.htm
 
-资源地址: https://github.com/Nevcairiel/LAVFilters/releases
-对于 Windows 10 和 11, 应选择与系统兼容的版本.
+支持 Windows 7/8.x/10/11. 20.2.7 是可选更新包(2026-12-02), 不是独立完整安装包; 先验收原生电视和 DVD, 再按需升级.
 
-052. Codec Tweak Tool 6.7.7 [项目]
+更新包: https://codecguide.com/klcp_update.htm
 
-资源地址: https://www.codecguide.com/download_other.htm
-请选择与操作系统兼容的版本.
+051. K-Lite 19.7.5 与独立 LAV 回退方案 [历史候选]
+
+资源地址: https://codecguide.com/download_kl_old.htm
+
+LAV 0.82 起取消 DVD 硬件解码支持. 若新版造成兼容问题, 可回退 K-Lite 19.7.5(LAV 0.81 系列, Windows 7/8.x/10/11 候选), 或卸载 K-Lite 后单独测试 LAV 0.81、0.79.2; Vista 独立 LAV 0.74.1 为历史候选. 不能将厂商操作系统兼容声明等同于 MCE 实机验收.
+
+LAV 历史发行记录: https://github.com/Nevcairiel/LAVFilters/releases
+
+版本变更: https://codecguide.com/changelogs_standard.htm
+
+052. K-Lite 内置组件及配置 [官方]
+
+Basic 已含 LAV Video、LAV Audio、LAV Splitter、DirectVobSub 和 Codec Tweak Tool, 不应再单独安装 LAV Filters 或 Codec Tweak Tool. MCE 电视及 DVD 应优先保留原生微软解码器, 不要全局修改解码优先级.
+
+组件清单: https://codecguide.com/features_basic.htm
+
+WMP / MCE 解码说明: https://www.codecguide.com/faq_wmp.htm
 
 053. WMP Tag Plus [项目]
 
 资源地址: https://bmproductions.fixnum.org/wmptagplus/
 可根据实际需要决定是否安装.
 
-054. ffdshow [项目]
+054. ffdshow [旧版独立替代方案]
 
 资源地址: https://ffdshow-tryout.sourceforge.net/
-可根据实际需要决定是否安装.
+仅在明确需要旧版插件且不与 K-Lite 重复配置时测试.
 
-055. Media Control [项目]
+055. Media Control [按需旧版插件]
 
 资源地址: https://sourceforge.net/projects/mediacontrolmce/
 可根据实际需要决定是否安装.
@@ -277,10 +286,11 @@ Windows Vista 无需安装此组件.
 资源地址: https://github.com/cplussharp/graph-studio-next/releases
 旧版 Windows 应选择与系统兼容的历史版本.
 
-166. LAV 0.74.1 安装程序 [项目直链]
+166. LAV 0.74.1 独立回退候选 [项目直链]
 
-资源地址: https://github.com/Nevcairiel/LAVFilters/releases/download/0.74.1/LAVFilters-0.74.1-Installer.exe
-可在 Windows Vista 和 Windows 7 上尝试使用.
+资源地址: https://github.com/Nevcairiel/LAVFilters/releases/tag/0.74.1
+
+仅在不安装 K-Lite 的情况下测试, 不作为常规安装步骤.
 
 167. Media Center Studio Vista/7 历史案例 [案例]
 
