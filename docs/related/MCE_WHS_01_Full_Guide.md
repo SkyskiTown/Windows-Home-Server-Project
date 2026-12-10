@@ -108,7 +108,7 @@ Vista 应使用与实际显卡及系统架构相匹配的驱动。不宜安装 E
 DISM /Online /Get-CurrentEdition
 ```
 
-如果具备相应的 Media Center Pack 产品密钥，可以按照控制面板中“向 Windows 8 添加功能”的向导完成安装。由于该产品已经停售，在线添加及激活流程可能无法正常工作，此时应使用原版安装介质。Windows 8.1 的社区版 MSI 并未声明支持 Windows 8.0，不应混用。
+如果具备相应的 Media Center Pack 产品密钥，可以按照控制面板中“向 Windows 8 添加功能”的向导完成安装。由于该产品已经停售，在线添加及激活流程可能无法正常工作。Windows 8.1 的社区版 MSI 并未声明支持 Windows 8.0，不应混用。
 
 Windows 8.0 不适用于 .NET Framework 4.8 或 Windows 8.1 Update 补丁。如果无法取得兼容的运行库、代理程序或 EPG 工具，可以尝试相应的历史版本，或将代理部署在现代电脑上。
 
@@ -135,7 +135,7 @@ Windows 8.0 不适用于 .NET Framework 4.8 或 Windows 8.1 Update 补丁。如�
 
 ### 3.7 Windows 11
 
-安装 Windows 11 前，应逐项核对官方处理器、TPM 及其他硬件要求。本节仅适用于已经安装并能够正常运行的 Windows 11 x64 系统。
+本节仅适用于已经安装并能够正常运行的 Windows 11 x64 系统。
 
 由于 Windows 11 不包含原生 MCE，因此需要使用社区版 WMC。安装前应备份系统和 MCE 数据库；如果已有旧版社区安装包，应先卸载并重启。
 

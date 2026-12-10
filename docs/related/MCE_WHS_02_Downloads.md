@@ -6,22 +6,6 @@
 
 本清单按照软件用途分类，并区分直接下载地址、官方发布页、更新目录、历史存档和使用案例。部分历史地址可能已经失效，尤其是微软早期发布的更新补丁。尚未取得安装包的项目仅提供下载线索。
 
-## 系统
-
-### 001. Windows 10 ISO [官方]
-
-资源地址：<https://www.microsoft.com/software-download/windows10>
-
-### 002. Windows 11 ISO [官方]
-
-资源地址：<https://www.microsoft.com/software-download/windows11>
-旧硬件可能不满足 Windows 11 官方处理器、TPM 2.0 等要求，安装前应逐项核对。
-
-### 003. Windows 历史介质 [授权入口]
-
-资源地址：<https://my.visualstudio.com/Downloads>
-能否下载取决于订阅权限以及相关资源是否仍然提供。
-
 ## MCE
 
 ### 004. Win8/8.1 Media Center Pack 停售 [KB 存档]
