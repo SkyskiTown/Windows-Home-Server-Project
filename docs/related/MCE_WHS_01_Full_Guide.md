@@ -60,7 +60,7 @@ WHS 2011 在 Windows 11 上的使用案例：<https://forum.home-server-blog.de/
 | 系统版本 | 6.0，Home Premium / Ultimate | 6.1，Home Premium / Professional / Ultimate | 6.2，Pro with Media Center（非 N 版） |
 | 显卡驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 |
 | Python | 3.6.8（测试目标） | 3.8.10 | 3.8.10（候选） |
-| K-Lite Codec Pack | 16.7.6 Basic | 20.2.0 Basic（候选） | 20.2.0 Basic（候选） |
+| K-Lite Codec Pack | 16.7.6 Mega | 19.7.5 Mega（候选） | 19.7.5 Mega（候选） |
 | PowerDVD | 14 或兼容的 OEM 版 | 15 Ultra 或 OEM 版 | 15 Ultra 或 OEM 版 |
 | My Movies | 3.26 | 4.07 | 4.07 |
 | Kodi（备用） | 17.6 x86 | 20.5 x64（候选） | 20.5 x64（候选） |
@@ -73,7 +73,7 @@ WHS 2011 在 Windows 11 上的使用案例：<https://forum.home-server-blog.de/
 | 系统版本 | 6.3，Pro with Media Center（非 N 版，已安装所需更新） | 10.0，22H2 或现有兼容版本 | 10.0，上游 WMC 项目曾验证 24H2，其他版本需测试 |
 | 显卡驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 |
 | Python | 3.12.10 | 3.12.10 | 3.12.10 |
-| K-Lite Codec Pack | 20.2.0 Basic（候选） | 20.2.0 Basic（候选） | 20.2.0 Basic（候选） |
+| K-Lite Codec Pack | 19.7.5 Mega（候选） | 19.7.5 Mega（候选） | 19.7.5 Mega（候选） |
 | PowerDVD | 15 Ultra 或 OEM 版 | 15 用于测试 MCE 集成，必要时选择新版 | 15 的 MCE 集成需测试，必要时选择兼容新版 |
 | My Movies | 4.07 | 4.07（实验性） | 4.07（实验性） |
 | Kodi（备用） | 20.5 x64（候选） | 21.3 x64（候选） | 21.3 x64（候选） |
@@ -81,7 +81,7 @@ WHS 2011 在 Windows 11 上的使用案例：<https://forum.home-server-blog.de/
 | .NET | 按需启用 3.5；缺少 4.8 时再安装 | 按需启用 3.5 及兼容的 4.x | 根据系统版本启用 3.5，使用内置 4.x |
 | MCE | 优先使用原版 Media Center Pack | 社区版 WMC MSI | 社区版 WMC MSI |
 
-版本核查（2026-12-10）：EPG123 最新正式版为 1.8.4.4；K-Lite Basic 20.2.0 为完整安装包，20.2.7 为 2026-12-02 发布的更新包；Vista 最后兼容版本为 16.7.6；LAV 0.83.0 不再作为独立默认安装项；Kodi 正式版为 21.3，22 RC2 尚非正式版；FFmpeg 最新稳定主分支为 9.1（9.0 分支为 9.0.3），旧系统需核对实际构建。Python 3.12.16 仅发布源码，3.12.10 仍是该分支最后提供官方二进制安装程序的版本。软件更新不等于旧版系统或 MCE 插件兼容，未实机验证的版本均为候选。
+版本核查（2026-12-10）：EPG123 最新正式版为 1.8.4.4；K-Lite Mega 16.7.6 为 Vista 最后兼容版，19.7.5 为其余系统的功能保留优先候选，20.2.0 为新版升级候选；不将独立 LAV 作为默认安装项；Kodi 正式版为 21.3，22 RC2 尚非正式版；FFmpeg 最新稳定主分支为 9.1（9.0 分支为 9.0.3），旧系统需核对实际构建。Python 3.12.16 仅发布源码，3.12.10 仍是该分支最后提供官方二进制安装程序的版本。软件更新不等于旧版系统或 MCE 插件兼容，未实机验证的版本均为候选。
 
 ### 3.2 Windows Vista SP2
 
@@ -251,22 +251,36 @@ XMLTV 数据：<https://epg.pw/xmltv.html?lang=zh-hans>
 
 ### 4.4 MCE 音视频播放
 
-应先使用系统原生解码器测试 MPEG-2、DVD 及电视播放。如果需要扩展本地媒体格式支持，优先安装 K-Lite Codec Pack Basic。Vista SP2 使用 16.7.6；Windows 7 SP1、8、8.1、10 和 11 优先测试 20.2.0 完整安装包，稳定后再按需应用 20.2.7 更新包。
+应先使用系统原生解码器测试 MPEG-2、DVD 及电视播放。为尽可能保留功能，优先安装 K-Lite Codec Pack Mega：Vista SP2 使用 16.7.6；Windows 7 SP1、8、8.1、10 和 11 优先测试 19.7.5。20.2.0 完整包及其更新仅在确有需求并通过功能回归时使用。
 
-Basic 已含 LAV Video、LAV Audio、LAV Splitter、DirectVobSub 和 Codec Tweak Tool，不应再单独安装 LAV Filters 或 Codec Tweak Tool。MCE 电视及 DVD 应优先保留原生微软解码器，不要全局修改解码优先级。
+Mega 包含 LAV Video、LAV Audio、LAV Splitter、DirectVobSub、Codec Tweak Tool，并提供 MPC-HC、madVR、MPC Video Renderer、MediaInfo Lite、GraphStudioNext、可选 ffdshow 处理器及 VFW/ACM 编码器。无需重复安装已包含的组件；MCE 电视和 DVD 保留微软原生解码器。组件随版本变化，以对应安装包为准。
 
-LAV 0.82 起取消 DVD 硬件解码支持。若新版造成兼容问题，可回退 K-Lite 19.7.5（LAV 0.81 系列，Windows 7/8.x/10/11 候选），或卸载 K-Lite 后单独测试 LAV 0.81、0.79.2；Vista 独立 LAV 0.74.1 为历史候选。不能将厂商操作系统兼容声明等同于 MCE 实机验收。
+LAV 0.82 起取消 DVD 硬件解码支持。Mega 19.7.5 内含 LAV 0.81-23，作为 Windows 7/8.x/10/11 的功能保留优先候选；20.2.0 内含 LAV 0.83 系列，作为需要新版格式或修复时的升级候选，不自动升级。若仍不兼容，可卸载 K-Lite 后单独测试 LAV 0.81、0.79.2；Vista 独立 LAV 0.74.1 为历史候选。旧版软件也存在安全及格式兼容限制，须在可信环境测试。
 
-官方下载：<https://codecguide.com/download_kl.htm>
-Vista 历史版本：<https://codecguide.com/download_kl_old2.htm>
-回退版本：<https://codecguide.com/download_kl_old.htm>
-组件清单：<https://codecguide.com/features_basic.htm>
+官方下载：<https://codecguide.com/download_mega.htm>
+Vista 历史版本：<https://codecguide.com/download_mega_old2.htm>
+回退版本：<https://codecguide.com/download_mega_old.htm>
+组件清单：<https://codecguide.com/features_mega.htm>
 
-安装后，应先测试 MKV、FLAC 和 HEVC 等本地文件，再使用内置 Codec Tweak Tool 检查解码器设置。MediaInfo 可以查看媒体编码及码率，GraphStudioNext 可以检查 DirectShow 播放链路，但不能据此认定 MCE 电视播放采用相同滤镜。不要全局关闭 Media Foundation 或替换微软电视、DVD 解码器。
+安装后，应先测试 MKV、FLAC 和 HEVC 等本地文件，再使用内置 Codec Tweak Tool 检查解码器设置。Mega 内置的 MediaInfo Lite 可以查看媒体编码及码率，GraphStudioNext 可以检查 DirectShow 播放链路，但不能据此认定 MCE 电视播放采用相同滤镜。不要全局关闭 Media Foundation 或替换微软电视、DVD 解码器。
 
-显卡支持的 LAV DXVA2 硬件解码功能应分别使用 1080p 和 4K 视频进行测试，并检查画质及掉帧情况。如果音乐标签识别存在缺失，可以考虑 WMP Tag Plus。如果确实需要在 MCE 中控制字幕及音轨，可另行测试 Media Control 与 ffdshow 的旧版独立方案，但不应与 K-Lite 的默认解码配置叠加。
+显卡支持的 LAV DXVA2 硬件解码功能应分别使用 1080p 和 4K 视频进行测试，并检查画质及掉帧情况。如果音乐标签识别存在缺失，可以考虑 WMP Tag Plus。如果确实需要在 MCE 中控制字幕及音轨，可先测试 Media Control 与 Mega 内置的兼容 ffdshow 处理器；若需要旧版完整 ffdshow 解码器则另行测试，不叠加冲突滤镜。
 
 安装 K-Lite 后，无需再安装 Haali、Shark007 或其他重复的解码器包。 对于 Vista 和 Windows 7，如果需要调整 MCE 菜单，可以研究 Media Center Studio；Windows 8 及更高版本应优先保留原生菜单入口，无需盲目替换系统资源或安装台标美化工具。
+
+功能保留与自定义安装
+
+安装 Mega 时，保留兼容的 LAV、字幕、缩略图、MPC-HC、渲染器与诊断工具；VFW/ACM 编码器及 ffdshow 处理器按实际用途选装。不要把 MPC-HC 设为 MCE 默认播放器，也不要更改绿色遥控键。新版组件在旧系统上的实际可用性须分别检查。
+
+MCE 仍作为主界面：保留原生 TV/EPG/录像/时移、DVD 菜单、音乐及图片库、WHS 共享和归档；PowerDVD 保留原有 Cinema Mode、蓝光菜单及 BD3D 兼容方案。MPC-HC/madVR 作为 HDR、特殊格式和字幕等备用播放链路，不表示 MCE 自身支持这些功能。
+
+LAV Splitter 可以预设首选音轨及字幕语言；MCE 播放中切换音轨可另行测试 Media Control。Mega 自带的 ffdshow 处理器按需启用，若插件需要特定完整旧版解码器，应在独立测试环境确认，不直接叠加冲突的滤镜。对 Media Foundation 播放的特定格式，按需测试 DirectShow 切换并记录还原方法，不全局禁用。
+
+扩展验收：分别验证直播、切台、时移、计划录像、录像回放及 EPG；DVD 菜单、章节、字幕、音轨、硬件解码；蓝光菜单及 3D；MKV/MP4/HEVC/AV1、FLAC/APE/多声道及音频直通；外挂和内嵌字幕、缩略图、遥控器、全屏与退出返回 MCE；WHS 共享、录像归档、备份恢复。只有实际通过的功能才标注为可用。
+
+官方组件对照：<https://codecguide.com/klcp_contents_comparison.htm>
+
+音轨与字幕说明：<https://codecguide.com/faq_configuration.htm> <https://codecguide.com/faq_subtitles.htm>
 
 ### 4.5 PowerDVD 与电影库
 

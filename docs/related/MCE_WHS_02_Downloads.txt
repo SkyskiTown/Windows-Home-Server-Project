@@ -229,35 +229,36 @@ Windows Vista 无需安装此组件.
 
 影音
 
-049. K-Lite Codec Pack Basic 16.7.6 [Vista 历史版]
+049. K-Lite Codec Pack Mega 16.7.6 [Vista 历史版]
 
-资源地址: https://codecguide.com/download_kl_old2.htm
+资源地址: https://codecguide.com/download_mega_old2.htm
 
 厂商明确标注为最后兼容 Windows Vista 的版本.
 
-050. K-Lite Codec Pack Basic 20.2.0 [官方]
+050. K-Lite Codec Pack Mega 19.7.5 [官方]
 
-资源地址: https://codecguide.com/download_kl.htm
+资源地址: https://codecguide.com/download_mega_old.htm
+新版升级候选:https://codecguide.com/download_mega.htm
 
-支持 Windows 7/8.x/10/11. 20.2.7 是可选更新包(2026-12-02), 不是独立完整安装包; 先验收原生电视和 DVD, 再按需升级.
+19.7.5 支持 Windows 7/8.x/10/11, 内含 LAV 0.81-23. 20.2.0 为新版升级候选; 先验收完整功能, 不自动应用更新.
 
 更新包: https://codecguide.com/klcp_update.htm
 
-051. K-Lite 19.7.5 与独立 LAV 回退方案 [历史候选]
+051. K-Lite Mega 版本选择 及独立 LAV 回退方案
 
-资源地址: https://codecguide.com/download_kl_old.htm
+资源地址: https://codecguide.com/download_mega_old.htm
 
-LAV 0.82 起取消 DVD 硬件解码支持. 若新版造成兼容问题, 可回退 K-Lite 19.7.5(LAV 0.81 系列, Windows 7/8.x/10/11 候选), 或卸载 K-Lite 后单独测试 LAV 0.81、0.79.2; Vista 独立 LAV 0.74.1 为历史候选. 不能将厂商操作系统兼容声明等同于 MCE 实机验收.
+LAV 0.82 起取消 DVD 硬件解码支持. Mega 19.7.5 内含 LAV 0.81-23, 作为 Windows 7/8.x/10/11 的功能保留优先候选; 20.2.0 内含 LAV 0.83 系列, 作为需要新版格式或修复时的升级候选, 不自动升级. 若仍不兼容, 可卸载 K-Lite 后单独测试 LAV 0.81、0.79.2; Vista 独立 LAV 0.74.1 为历史候选. 旧版软件也存在安全及格式兼容限制, 须在可信环境测试.
 
 LAV 历史发行记录: https://github.com/Nevcairiel/LAVFilters/releases
 
-版本变更: https://codecguide.com/changelogs_standard.htm
+版本变更: https://codecguide.com/changelogs_mega.htm
 
 052. K-Lite 内置组件及配置 [官方]
 
-Basic 已含 LAV Video、LAV Audio、LAV Splitter、DirectVobSub 和 Codec Tweak Tool, 不应再单独安装 LAV Filters 或 Codec Tweak Tool. MCE 电视及 DVD 应优先保留原生微软解码器, 不要全局修改解码优先级.
+Mega 包含 LAV Video、LAV Audio、LAV Splitter、DirectVobSub、Codec Tweak Tool, 并提供 MPC-HC、madVR、MPC Video Renderer、MediaInfo Lite、GraphStudioNext、可选 ffdshow 处理器及 VFW/ACM 编码器. 无需重复安装已包含的组件; MCE 电视和 DVD 保留微软原生解码器. 组件随版本变化, 以对应安装包为准.
 
-组件清单: https://codecguide.com/features_basic.htm
+组件清单: https://codecguide.com/features_mega.htm
 
 WMP / MCE 解码说明: https://www.codecguide.com/faq_wmp.htm
 
@@ -269,19 +270,19 @@ WMP / MCE 解码说明: https://www.codecguide.com/faq_wmp.htm
 054. ffdshow [旧版独立替代方案]
 
 资源地址: https://ffdshow-tryout.sourceforge.net/
-仅在明确需要旧版插件且不与 K-Lite 重复配置时测试.
+Mega 已包含可选 ffdshow 处理器; 完整旧版解码器只在 Media Control 等插件明确需要时单独测试, 避免冲突.
 
 055. Media Control [按需旧版插件]
 
 资源地址: https://sourceforge.net/projects/mediacontrolmce/
 可根据实际需要决定是否安装.
 
-056. MediaInfo 26.10 [项目]
+056. MediaInfo 26.10 [项目] [Mega 内置 Lite 优先; 完整版按需]
 
 资源地址: https://mediaarea.net/en/MediaInfo/Download/Windows
 旧版 Windows 应选择与系统兼容的历史版本.
 
-057. GraphStudioNext 0.7.3.1 [项目]
+057. GraphStudioNext (Mega 内置版本优先) [项目]
 
 资源地址: https://github.com/cplussharp/graph-studio-next/releases
 旧版 Windows 应选择与系统兼容的历史版本.
