@@ -6,6 +6,8 @@
 
 本清单按照软件用途分类，并区分直接下载地址、官方发布页、更新目录、历史存档和使用案例。部分历史地址可能已经失效，尤其是微软早期发布的更新补丁。尚未取得安装包的项目仅提供下载线索。
 
+软件版本核查日期：2026-12-10。最新正式版仅用于版本参考，不保证旧系统或 MCE 集成兼容。保留历史版本链接，按实际系统及功能测试选择。
+
 ## MCE
 
 ### 004. Win8/8.1 Media Center Pack 停售 [KB 存档]
@@ -108,23 +110,21 @@ Windows Vista 无需安装此组件。
 
 ## IPTV
 
-### 026. HDHRProxy 源码及文档 [项目]
-
+### 026. HDHRProxy 公开个人 Fork [项目]
+资源地址：<https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7>
+非原作者正式版；仅供个人自用，不提供技术支持。
+### 027. HDHRProxy Python 源码部署预发行版 [项目]
+资源地址：<https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases/tag/v0.1.0-preview.4>
+最新预发行版 v0.1.0-preview.4（2026-12-08）；下载 HDHRProxyWMC-IPTV-Source.zip，运行 install.cmd 并配置 config.json 后使用 start.bat。旧系统及位数仍需实机验证，不提供编译后的代理 EXE。
+### 028. HDHRProxy 原作者项目 [上游]
 资源地址：<https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7>
-
-### 027. HDHRProxy dist 两个 EXE [项目]
-
-资源地址：<https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7/tree/main/dist>
-项目提供适用于 Vista 的 x86 版本及普通 x64 版本，请根据系统选择。
-
-### 028. HDHRProxy 源码 ZIP [项目直链]
-
-资源地址：<https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7/archive/refs/heads/main.zip>
+原作者发行记录：<https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7/releases>
+原作者未提供明确许可证；公开 Fork 不构成额外再分发授权。
 
 ### 029. Python 3.6.8 [官方]
 
 资源地址：<https://www.python.org/downloads/release/python-368/>
-对于 Windows Vista，项目建议使用 Python 3.6.x，也可优先尝试项目提供的预编译 EXE。
+Vista SP2 可测试 Python 3.6.8；实际兼容性需验证。
 
 ### 030. Python 3.8.10 [官方]
 
@@ -134,6 +134,7 @@ Windows Vista 无需安装此组件。
 ### 031. Python 3.12.10 [官方]
 
 资源地址：<https://www.python.org/downloads/release/python-31210/>
+3.12.10 是该分支最后提供官方二进制安装程序的版本；3.12.16 为后续源码发行。
 适用于 Windows 8.1、10 和 11。
 
 ### 032. Python Vista 社区构建 [社区]
@@ -142,9 +143,10 @@ Windows Vista 无需安装此组件。
 仅在确有需要时安装。
 安装前应核对所需的依赖组件。
 
-### 033. FFmpeg 官方下载索引 [官方]
+### 033. FFmpeg 官方下载索引（9.1） [官方]
 
 资源地址：<https://ffmpeg.org/download.html>
+9.1 为当前稳定主分支，9.0.3 为 9.0 分支更新；旧版 Windows 应选兼容构建，不应仅凭源码版本判断。
 
 ### 034. FFmpeg 旧版构建 [项目]
 
@@ -184,9 +186,10 @@ FFmpeg 3.1.2 的 ffmpeg.exe 能够运行，并不意味着整个代理程序均�
 
 ## EPG
 
-### 039. EPG123 下载 [项目]
+### 039. EPG123 1.8.4.4 [项目]
 
 资源地址：<https://garyan2.github.io/download.html>
+最新正式版 1.8.4.4（2026-11-22）；1.8.4.3 可作为旧系统回退候选。
 适用于 Windows 7 及更高版本。
 Windows Vista 无需安装此组件。
 
@@ -239,12 +242,14 @@ Windows Vista 无需安装此组件。
 可在 Windows 7、8 和 8.1 上尝试使用。
 在 Windows Vista 上的兼容性尚未确认。
 
-### 051. LAV 版本记录 [项目]
+### 051. LAV 0.83.0 与版本记录 [项目]
+最新正式版：<https://github.com/Nevcairiel/LAVFilters/releases/tag/0.83>
+0.82 起取消 DVD 硬件解码；旧版系统及 MCE DVD 播放需测试，0.74.1 和 0.79.2 仍保留为历史候选。
 
 资源地址：<https://github.com/Nevcairiel/LAVFilters/releases>
 对于 Windows 10 和 11，应选择与系统兼容的版本。
 
-### 052. Codec Tweak Tool [项目]
+### 052. Codec Tweak Tool 6.7.7 [项目]
 
 资源地址：<https://www.codecguide.com/download_other.htm>
 请选择与操作系统兼容的版本。
@@ -264,12 +269,12 @@ Windows Vista 无需安装此组件。
 资源地址：<https://sourceforge.net/projects/mediacontrolmce/>
 可根据实际需要决定是否安装。
 
-### 056. MediaInfo [项目]
+### 056. MediaInfo 26.10 [项目]
 
 资源地址：<https://mediaarea.net/en/MediaInfo/Download/Windows>
 旧版 Windows 应选择与系统兼容的历史版本。
 
-### 057. GraphStudioNext [项目]
+### 057. GraphStudioNext 0.7.3.1 [项目]
 
 资源地址：<https://github.com/cplussharp/graph-studio-next/releases>
 旧版 Windows 应选择与系统兼容的历史版本。
@@ -316,11 +321,11 @@ Windows Vista 无需安装此组件。
 
 资源地址：<https://support.cyberlink.com/faq/3d-playback-no-longer-supported-powerdvd>
 
-### 067. UltraISO [官方]
+### 067. UltraISO 9.7.6.3860 [官方]
 
 资源地址：<https://ultraiso.com/download.html>
 
-### 068. Virtual CloneDrive [官方]
+### 068. Virtual CloneDrive 5.5.3.0 [官方]
 
 资源地址：<https://www.elby.ch/products/vcd.html>
 仅在 My Movies 需要自动挂载镜像时安装。
@@ -361,10 +366,10 @@ Windows Vista 无需安装此组件。
 
 资源地址：<https://mirrors.kodi.tv/releases/windows/win64/>
 
-### 073. Kodi 当前下载 [官方]
+### 073. Kodi 21.3 正式版 [官方]
 
 资源地址：<https://kodi.tv/download/windows/>
-适用于 Windows 10 和 11。
+Windows 10 和 11 可优先测试当前正式版，22 RC2 尚非正式版。
 
 ### 074. Kodi Windows 兼容 [官方]
 
@@ -729,7 +734,7 @@ Windows Vista 无需安装此组件。
 
 ### 155. 原部署资源 [参考/下载入口]
 
-资源地址：<https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7/releases>
+资源地址：<https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases>
 请根据所使用的操作系统选择对应版本。
 
 ### 156. 原部署资源 [参考/下载入口]

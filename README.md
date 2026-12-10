@@ -24,6 +24,7 @@ Markdown 版供 GitHub 在线阅读，TXT 版适合下载后使用文本编辑�
 - Add-in：WHS RemoteApp 2011、WHS Office 2011 及相关历史资料。
 - 自主开发：WHSRemoteAppCE 源代码、测试与调查记录。
 - 联动部署：Windows Media Center、客户端备份及家庭网络存储。
+- 相关公开项目：[HDHRProxyWMC-IPTV-Vista-7 个人 Fork](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7)（[源码预发行版](https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases)，非原作者官方版本，旧系统尚需实机验证）。
 
 ## 原始文件备份进度
 

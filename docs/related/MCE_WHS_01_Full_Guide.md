@@ -59,7 +59,7 @@ WHS 2011 在 Windows 11 上的使用案例：<https://forum.home-server-blog.de/
 | --- | --- | --- | --- |
 | 系统版本 | 6.0，Home Premium / Ultimate | 6.1，Home Premium / Professional / Ultimate | 6.2，Pro with Media Center（非 N 版） |
 | 显卡驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 |
-| Python | 3.6.x，可优先尝试 Vista x86 EXE | 3.8.10 | 3.8.10（候选） |
+| Python | 3.6.8（测试目标） | 3.8.10 | 3.8.10（候选） |
 | LAV Filters | 0.74.1（候选） | 0.74.1 或 0.79.2（候选） | 0.79.2（候选） |
 | PowerDVD | 14 或兼容的 OEM 版 | 15 Ultra 或 OEM 版 | 15 Ultra 或 OEM 版 |
 | My Movies | 3.26 | 4.07 | 4.07 |
@@ -73,13 +73,15 @@ WHS 2011 在 Windows 11 上的使用案例：<https://forum.home-server-blog.de/
 | 系统版本 | 6.3，Pro with Media Center（非 N 版，已安装所需更新） | 10.0，22H2 或现有兼容版本 | 10.0，上游 WMC 项目曾验证 24H2，其他版本需测试 |
 | 显卡驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 |
 | Python | 3.12.10 | 3.12.10 | 3.12.10 |
-| LAV Filters | 0.79.2（候选） | 0.79.2 或兼容的新版 | 0.79.2 或兼容的新版 |
+| LAV Filters | 0.79.2（历史候选） | 0.83.0（候选） | 0.83.0（候选） |
 | PowerDVD | 15 Ultra 或 OEM 版 | 15 用于测试 MCE 集成，必要时选择新版 | 15 的 MCE 集成需测试，必要时选择兼容新版 |
 | My Movies | 4.07 | 4.07（实验性） | 4.07（实验性） |
-| Kodi（备用） | 20.5 x64（候选） | 兼容的 x64 版本 | 兼容的 x64 版本 |
+| Kodi（备用） | 20.5 x64（候选） | 21.3 x64（候选） | 21.3 x64（候选） |
 | Windows Media Player | 12 | 旧版 WMP 12 | 可选功能中的旧版 WMP |
 | .NET | 按需启用 3.5；缺少 4.8 时再安装 | 按需启用 3.5 及兼容的 4.x | 根据系统版本启用 3.5，使用内置 4.x |
 | MCE | 优先使用原版 Media Center Pack | 社区版 WMC MSI | 社区版 WMC MSI |
+
+版本核查（2026-12-10）：EPG123 最新正式版为 1.8.4.4；LAV Filters 最新正式版为 0.83.0，但 0.82 起取消 DVD 硬件解码，旧版候选应保留；Kodi 正式版为 21.3，22 RC2 尚非正式版；FFmpeg 最新稳定主分支为 9.1（9.0 分支为 9.0.3），旧系统需核对实际构建。Python 3.12.16 仅发布源码，3.12.10 仍是该分支最后提供官方二进制安装程序的版本。软件更新不等于旧版系统或 MCE 插件兼容，未实机验证的版本均为候选。
 
 ### 3.2 Windows Vista SP2
 
@@ -127,8 +129,8 @@ Windows 8.0 不适用于 .NET Framework 4.8 或 Windows 8.1 Update 补丁。如�
 微软已不再为 Windows 10 提供原生 MCE。建议使用非 N 版 x64 系统，或已经安装所需媒体组件的系统。
 
 1. 备份系统以及现有的 MCE 数据库、配置和调谐器设置。如果安装过社区版 WMC，应先使用对应的卸载程序卸载，并重启电脑。
-2. 从项目发布页下载 x64 MSI 安装程序：<https://github.com/garyan2/wmcsetup/releases>。原资料记录的候选版本为 8.9.6；如有兼容性问题，可考虑回退至旧版，但无需叠加安装。
-3. 选择普通安装，暂不启用 Mini-Mods 或 Tuner Aid 等可选组件。8.9.3 及后续版本的 Microsoft DVD Player 依赖应按照发布说明处理，旧版则应参照作者的安装说明。
+2. 从项目发布页下载 x64 MSI 安装程序：<https://github.com/garyan2/wmcsetup/releases>。截至 2026-12-10 的最新正式版为 8.9.6；如有兼容性问题，可考虑回退至旧版，但无需叠加安装。
+3. 选择普通安装，暂不启用 Mini-Mods 或 Tuner Aid 等可选组件。8.9.3 及后续版本可按需自动安装 Microsoft DVD Player，旧版则应参照作者的安装说明。
 4. 安装完成后重启电脑，运行 `ehshell.exe`。应先测试普通媒体播放、遥控器及 DVD 播放，再测试电视功能。
 
 上游 WMC 项目曾测试 Windows 10 1507 至 22H2，但这并不意味着所有累积更新及插件均兼容。新版系统不支持 DRM CableCARD，这与本项目的 IPTV 用途无关。未加入 ESU 的普通 Windows 10 系统也已停止获得常规安全更新。
@@ -173,10 +175,11 @@ DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /LimitAccess /Source:D:\so
 
 #### 安装代理
 
-1. 从 HDHRProxy 项目获取相同版本的源代码及 dist 文件，并解压至 `C:\HDHRProxy`。
-2. Vista 应使用 HDHRProxyWMC-IPTV-vista-x86.exe 并指定 `--vista` 参数；其他系统可以尝试普通 x64 EXE。如果旧系统无法运行预编译程序，则可考虑对应 Python 版本的源代码运行方式。
-3. 将兼容的 ffmpeg.exe 和 ffprobe.exe 放入代理目录，通过 `-version` 检查版本。对于 Vista，还应实际验证程序是否能够运行，不能仅凭 x86 架构判断兼容性。
-4. 可以通过 `Python --version` 和 `python main.py --help` 检查 Python 环境及程序参数。同一代理实例无需重复启动。
+1. 从公开个人 Fork 下载 Python 源码部署包（v0.1.0-preview.4，2026-12-08；非原作者正式版）：<https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7/releases>
+2. 解压至独立目录，安装兼容系统及位数的 Python、FFmpeg 和 FFprobe。Vista SP2 可测试 Python 3.6.8；Windows 7 SP1 和 Windows 8 可测试 3.8.10；Windows 8.1 可测试 3.8.10 或 3.12.10。旧系统仍需实机验证。
+3. 运行 install.cmd 初始化配置，将合法 M3U 放入 playlists，并编辑 config.json，填写播放列表、设备标识及 FFmpeg/FFprobe 路径。已有配置不会被覆盖。
+4. 双击 start.bat 启动；Vista 如需指定 Python 3.6，使用 run_proxy_vista_py36.bat。普通启动不会主动映射节目指南；需要时先备份 WMC 数据，再使用 run_proxy_wmc.bat。Windows 10/11 需另行验证所选 Python 及源码版本。
+该 Fork 不提供编译后的代理 EXE，Vista 专用 EPG 辅助程序不属于代理 EXE。原作者未提供明确许可证，不应将公开 Fork 视为额外再分发授权。原作者文档：<https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7>
 
 如果旧版系统无法正常使用 TLS 或 FFmpeg，可以将代理部署至 Windows 10/11 或现代宿主系统及虚拟机。应根据 MCE 客户端的兼容性选择流编码，并在实际使用 MCE 的电脑上导入 EPG。如果不同客户端需要不同编码，可以分别部署代理，设置独立的设备 ID 和频道列表。
 
@@ -207,7 +210,8 @@ DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /LimitAccess /Source:D:\so
 
 降低分辨率并不能实现原始 4K 画质。MCE 对 4K/HEVC 电视直播的兼容性仍需实际测试。如果无法保持原始画质并正常播放，可以考虑使用 Kodi 作为备用方案。
 
-项目文档：<https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7>
+公开个人 Fork 文档：<https://github.com/SkyskiTown/HDHRProxyWMC-IPTV-Vista-7>
+原作者文档：<https://github.com/jns630/HDHRProxyWMC-IPTV-Vista-7>
 
 ### 4.3 EPG 节目指南
 
@@ -229,7 +233,7 @@ DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /LimitAccess /Source:D:\so
 
 Vista 可使用项目的 `--vista --map-guide-wmc` 参数。已经安装 TV Pack 的系统可以使用 loadmxf；没有 TV Pack 的系统则可以尝试 ehepg XML 导入方式。
 
-Windows 7、8、8.1、10 和 11 应使用兼容的 EPG123 客户端，优先考虑已有的 1.8.4.3 版本，并根据实际依赖进行调整。随后可执行项目的 `--map-guide-wmc` 功能。如果没有 EPG123，项目可能回退至 loadmxf，但自动绑定的结果可能有所不同。
+Windows 7、8、8.1、10 和 11 应使用兼容的 EPG123 客户端，优先测试 1.8.4.4（2026-11-22 正式版），旧系统或已有稳定安装可保留 1.8.4.3，并根据实际依赖进行调整。随后可执行项目的 `--map-guide-wmc` 功能。如果没有 EPG123，项目可能回退至 loadmxf，但自动绑定的结果可能有所不同。
 
 手动导入 EPG 无需订购 Schedules Direct。手动导入与自动频道匹配属于不同功能，因此导入后应分别检查频道号、名称、节目时间、时长及日志。
 
