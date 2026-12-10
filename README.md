@@ -2,7 +2,7 @@
 
 Windows Home Server (WHS) 历史资源保存与部署研究项目。
 
-本私密仓库集中归档 WHS v1 (2007) 与 WHS 2011 的部署教程、更新补丁、客户端兼容性、OEM 恢复资料、第三方 Add-in 及相关开发项目。
+本仓库集中归档 WHS v1 (2007) 与 WHS 2011 的部署教程、更新补丁、客户端兼容性、OEM 恢复资料、第三方 Add-in 及相关开发项目。
 
 ## 已归档文档
 
@@ -12,9 +12,9 @@ Markdown 版供 GitHub 在线阅读，TXT 版适合下载后使用文本编辑�
 | --- | --- | --- |
 | WHS v1 部署教程 | [Markdown](docs/WHS_v1.md) | [TXT](docs/WHS_v1.txt) |
 | WHS 2011 部署教程 | [Markdown](docs/WHS_2011.md) | [TXT](docs/WHS_2011.txt) |
-| TH67+ 下载资源与参考链接 | [Markdown](docs/related/TH67_02_Downloads.md) | [TXT](docs/related/TH67_02_Downloads.txt) |
+| MCE 与 WHS 下载资源与参考链接 | [Markdown](docs/related/MCE_WHS_02_Downloads.md) | [TXT](docs/related/MCE_WHS_02_Downloads.txt) |
 | 完整下载及参考链接 | [Markdown](docs/related/02_完整下载及参考链接.md) | [TXT](docs/related/02_完整下载及参考链接.txt) |
-| TH67+ 完整部署手册 | [Markdown](docs/related/TH67_01_Full_Guide.md) | [TXT](docs/related/TH67_01_Full_Guide.txt) |
+| MCE 与 WHS 完整部署手册 | [Markdown](docs/related/MCE_WHS_01_Full_Guide.md) | [TXT](docs/related/MCE_WHS_01_Full_Guide.txt) |
 
 ## 资源归档范围
 
@@ -27,14 +27,14 @@ Markdown 版供 GitHub 在线阅读，TXT 版适合下载后使用文本编辑�
 
 ## 原始文件备份进度
 
-截至 2026-11-26，以下文件已在 ChatGPT 文件库中找到，尚未上传至 GitHub：
+以下历史资料尚未上传至本仓库；仅记录归档计划，不表示可公开下载：
 
 - [ ] Windows_Home_Server_Archive_Organized.zip
 - [ ] Windows_Home_Server_Archive.zip
 - [ ] WHSRemoteApp2011.zip
 - [ ] WHSRemoteAppCE-0.1.0-source.zip
 - [ ] WHS-RemoteApp-Inventory.zip
-- [ ] TH67_Vista-Win11_WHS_v1-2011.zip
+- [ ] MCE 与 WHS 跨版本部署原始资料（归档前需整理文件名及审核授权）
 
 下载链接存档不等于原始文件备份。后续归档应记录来源、文件大小、SHA-256、版本与授权状态，并明确标注缺失文件和失效链接。
 

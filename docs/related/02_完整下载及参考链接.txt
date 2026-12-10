@@ -1,4 +1,4 @@
-﻿TH67+ 与 WHS 2011: 软件下载及参考资料
+﻿MCE 与 WHS 2011: 软件下载及参考资料
 
 资料整理日期:  2026-11-24
 
@@ -36,11 +36,11 @@ A. Windows 8.1 x64 的 MCE 软件与组件
 
 资源地址: https://www.microsoft.com/en-us/download/details.aspx?id=8109
 
-06 映泰 TH67+ 驱动 (PCB 对应, 缺失才装)
+06 主板及设备驱动 (按实际型号, 缺失才装)
 
-资源地址: https://www.biostar.com.tw/
+资源获取: 前往实际主板或整机厂商的官方支持页面, 按型号、硬件修订版本、系统版本及架构查找驱动.
 
-07 GTX960 425.31 (保留3D Vision)
+07 GTX960 425.31 (硬件示例, 保留 3D Vision)
 
 资源地址: https://www.nvidia.com/Download/driverResults.aspx/145870/en-us/1000/
 
@@ -50,7 +50,7 @@ A. Windows 8.1 x64 的 MCE 软件与组件
 
 上述两个驱动版本只需选择其中一个.
 
-08 Sony eHome
+08 eHome 遥控器 (Sony 为示例)
 
 Windows 8.1 自带相应的驱动程序.
 

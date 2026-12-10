@@ -1,4 +1,4 @@
-﻿TH67+ 软件资源与参考资料
+﻿MCE 与 WHS 软件资源与参考资料
 
 资料整理日期:  2026-11-24
 
@@ -13,7 +13,7 @@
 002. Windows 11 ISO [官方]
 
 资源地址: https://www.microsoft.com/software-download/windows11
-TH67+ 所采用的处理器及 TPM 配置不符合 Windows 11 的常规官方硬件要求.
+旧硬件可能不满足 Windows 11 官方处理器、TPM 2.0 等要求, 安装前应逐项核对.
 
 003. Windows 历史介质 [授权入口]
 
@@ -66,6 +66,8 @@ MCE
 
 驱动
 
+以下 GTX 960 驱动仅为历史硬件示例, 其他显卡应选择对应的厂商驱动.
+
 013. GTX960 Vista x64 365.19 [官方]
 
 资源地址: https://www.nvidia.com/en-us/drivers/details/102379/
@@ -86,10 +88,10 @@ MCE
 资源地址: https://www.nvidia.com/Download/Find.aspx
 对于 Windows 10 和 11, 应选择支持 Maxwell 架构显卡的驱动, 而不是直接安装最新版通用驱动.
 
-017. 映泰 TH67+ [官方]
+017. 主板及设备驱动 [厂商官方]
 
-资源地址: https://www.biostar.com.tw/
-请根据主板的 PCB 版本查找对应驱动.
+资源获取: 前往实际主板或整机厂商的官方支持页面, 按型号、硬件修订版本、系统版本及架构查找驱动.
+如无法确定型号, 请先核对设备管理器中的硬件 ID.
 
 运行库
 

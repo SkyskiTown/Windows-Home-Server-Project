@@ -1,10 +1,10 @@
-﻿TH67+ 全系统 MCE 与 Windows Home Server 部署手册
+﻿MCE 与 Windows Home Server 跨版本部署手册
 
 资料整理日期:  2026-11-24
 
 1. 部署范围与基本原则
 
-本手册适用于配备 GTX 960 显卡及 Sony eHome 遥控器的 TH67+ 影音主机, 涵盖 Windows Vista SP2、7 SP1、8、8.1、10 和 11 六种客户端系统, 以及 WHS v1(2007)和 WHS 2011 两种服务器系统.
+本手册适用于具备相应系统驱动及媒体播放能力的影音主机, 涵盖 Windows Vista SP2、7 SP1、8、8.1、10 和 11 六种客户端系统, 以及 WHS v1 (2007) 和 WHS 2011 两种服务器系统. GTX 960 和 Sony eHome 接收器仅作为历史硬件示例, 并非必需配置.
 
 建议优先使用 Windows Media Center(MCE)的原生功能. 如果原生功能无法满足需求, 再考虑兼容的解码器、内嵌插件及 PowerDVD 官方集成功能. 只有当 MCE 无法完成相应任务时, 才将 Kodi 作为备用播放器.
 
@@ -54,7 +54,7 @@ WHS 2011 在 Windows 11 上的使用案例: https://forum.home-server-blog.de/vi
 
 组件 / Vista SP2 x64 / Windows 7 SP1 x64 / Windows 8 x64
 系统版本 / 6.0, Home Premium / Ultimate / 6.1, Home Premium / Professional / Ultimate / 6.2, Pro with Media Center(非 N 版)
-GTX 960 驱动 / 365.19 / 425.31(3D Vision)或 475.14 / 425.31 或 475.14
+显卡驱动(GTX 960 示例) / 365.19 / 425.31(3D Vision)或 475.14 / 425.31 或 475.14
 Python / 3.6.x, 可优先尝试 Vista x86 EXE / 3.8.10 / 3.8.10(候选)
 LAV Filters / 0.74.1(候选) / 0.74.1 或 0.79.2(候选) / 0.79.2(候选)
 PowerDVD / 14 或兼容的 OEM 版 / 15 Ultra 或 OEM 版 / 15 Ultra 或 OEM 版
@@ -65,8 +65,8 @@ Windows Media Player / 11 / 12 / 12
 MCE / 原生 MCE, 可选 TV Pack / 原生 MCE / 原版 Media Center Pack
 
 组件 / Windows 8.1 x64 / Windows 10 x64 / Windows 11 x64
-系统版本 / 6.3, Pro with Media Center(非 N 版, 已安装所需更新) / 10.0, 22H2 或现有兼容版本 / 10.0, 项目曾验证 24H2, 其他版本需测试
-GTX 960 驱动 / 425.31 或 475.14 / 支持 Maxwell 的 Windows 10 驱动 / 支持 Maxwell 的 Windows 11 驱动
+系统版本 / 6.3, Pro with Media Center(非 N 版, 已安装所需更新) / 10.0, 22H2 或现有兼容版本 / 10.0, 上游 WMC 项目曾验证 24H2, 其他版本需测试
+显卡驱动(GTX 960 示例) / 425.31 或 475.14 / 支持 Maxwell 的 Windows 10 驱动 / 支持 Maxwell 的 Windows 11 驱动
 Python / 3.12.10 / 3.12.10 / 3.12.10
 LAV Filters / 0.79.2(候选) / 0.79.2 或兼容的新版 / 0.79.2 或兼容的新版
 PowerDVD / 15 Ultra 或 OEM 版 / 15 用于测试 MCE 集成, 必要时选择新版 / 15 的 MCE 集成需测试, 必要时选择兼容新版
@@ -82,7 +82,7 @@ MCE / 优先使用原版 Media Center Pack / 社区版 WMC MSI / 社区版 WMC M
 
 如果系统服务出现异常, 建议先运行 sfc /scannow, 必要时使用原版介质修复系统. TV Pack 2008(KB953272)原本面向 OEM 设备提供, 只有在确有需要时才考虑安装; 已经安装该组件的系统可检查 KB977864. 原版 MCE 可以利用代理提供的旧版 XML 节目指南导入功能, 因此无需仅为了 EPG 而安装 TV Pack.
 
-Vista 应使用 365.19 显卡驱动, 不宜安装 EPG123、Python 3.12 或面向 Windows 7 及更高版本的普通代理程序. 如果无法取得兼容 Vista 的 FFmpeg, 可在现代电脑上运行带 --vista 参数的代理, 并在 Vista 客户端导入节目指南. Kodi 17.6 仅作为备用播放器.
+使用 GTX 960 的 Vista x64 主机可以参考 365.19 驱动, 其他显卡应选择对应版本, 不宜安装 EPG123、Python 3.12 或面向 Windows 7 及更高版本的普通代理程序. 如果无法取得兼容 Vista 的 FFmpeg, 可在现代电脑上运行带 --vista 参数的代理, 并在 Vista 客户端导入节目指南. Kodi 17.6 仅作为备用播放器.
 
 3.3 Windows 7 SP1
 
@@ -124,11 +124,11 @@ Windows 8.0 不适用于 .NET Framework 4.8 或 Windows 8.1 Update 补丁. 如�
 3. 选择普通安装, 暂不启用 Mini-Mods 或 Tuner Aid 等可选组件. 8.9.3 及后续版本的 Microsoft DVD Player 依赖应按照发布说明处理, 旧版则应参照作者的安装说明.
 4. 安装完成后重启电脑, 运行 ehshell.exe. 应先测试普通媒体播放、遥控器及 DVD 播放, 再测试电视功能.
 
-项目曾测试 Windows 10 1507 至 22H2, 但这并不意味着所有累积更新及插件均兼容. 新版系统不支持 DRM CableCARD, 这与本项目的 IPTV 用途无关. 未加入 ESU 的普通 Windows 10 系统也已停止获得常规安全更新.
+上游 WMC 项目曾测试 Windows 10 1507 至 22H2, 但这并不意味着所有累积更新及插件均兼容. 新版系统不支持 DRM CableCARD, 这与本项目的 IPTV 用途无关. 未加入 ESU 的普通 Windows 10 系统也已停止获得常规安全更新.
 
 3.7 Windows 11
 
-TH67+ 所采用的 Sandy Bridge / Ivy Bridge 平台不符合 Windows 11 的常规官方 CPU 和 TPM 要求. 本节仅适用于已经安装并能够正常运行的 Windows 11 x64 系统.
+Sandy Bridge / Ivy Bridge 等旧平台通常不满足 Windows 11 官方处理器要求, TPM 及其他要求也应逐项核对. 本节仅适用于已经安装并能够正常运行的 Windows 11 x64 系统.
 
 由于 Windows 11 不包含原生 MCE, 因此需要使用社区版 WMC. 安装前应备份系统和 MCE 数据库; 如果已有旧版社区安装包, 应先卸载并重启.
 
@@ -146,9 +146,9 @@ TH67+ 所采用的 Sandy Bridge / Ivy Bridge 平台不符合 Windows 11 的常�
 
 4.1 驱动与运行库
 
-应根据操作系统及第 3 节的版本对照选择 GTX 960 驱动, 只需安装一个版本. 主板的网卡、声卡及芯片组驱动应根据 PCB 版本和设备管理器中的实际硬件选择.
+应根据显卡型号、操作系统及架构选择厂商提供的兼容驱动, 第 3 节的 GTX 960 版本仅供参考. 主板网卡、声卡及芯片组驱动应按实际型号、硬件修订版本及设备 ID 选择, 不应混装其他型号的驱动.
 
-Sony eHome 遥控接收器应优先使用系统自带驱动. 安装后, 应检查方向键、确认键、返回键、绿色 Media Center 键、播放控制、音量调节及唤醒功能.
+兼容 eHome 的遥控接收器(如 Sony 型号)应优先使用系统自带驱动. 安装后, 应检查方向键、确认键、返回键、绿色 Media Center 键、播放控制、音量调节及唤醒功能.
 
 如果软件需要旧版 DirectX 组件, 可以安装 DirectX June 2010. VC++ 运行库应根据软件依赖选择 x86 或 x64 版本, 64 位系统也可能需要 32 位运行库.
 
@@ -175,7 +175,7 @@ DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /LimitAccess /Source:D:\so
 
 应优先使用项目自带的 config.json 或 config.example.json. 如果已经配置过代理, 应先备份并保留现有配置, 再按需填写 M3U 地址或本地文件路径. 原有 guide number 和 device_id 应予以保留, 不应公开包含身份验证信息的 M3U 文件.
 
-原归档包中的 Tools/Start-Proxy.cmd 和 Import-Guide.cmd 采用命令行方式运行, 需要按照配套说明设置 playlist.m3u 和 guide.xml.
+原归档包中的 Tools/Start-Proxy.cmd 和 Import-Guide.cmd(尚未随本仓库发布)采用命令行方式运行, 需要按照配套说明设置 playlist.m3u 和 guide.xml.
 
 启动代理后, 应检查 HTTP 5004(或实际配置端口)、/discover.json、/lineup.json, 以及 UDP 1900 和 UDP/TCP 65001. 可以通过 netstat -ano 检查端口是否存在冲突. 防火墙只需允许可信局域网内必要的应用和端口, 无需整体关闭.
 
@@ -206,9 +206,9 @@ DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /LimitAccess /Source:D:\so
 
 建议在现代电脑上从 epg.pw 下载中国大陆、香港及台湾地区的 XMLTV 数据, 并将 gzip 文件解压为 XML.
 
-原归档包中的 EPG/TH67_epg_pw_1959.csv 保存了此前确认的 1959 条候选频道名称. 网站 ID 与 XMLTV ID 并不一定相同, 名称能够匹配也不代表该频道已有节目数据.
+原归档资料曾收录 1959 条候选频道名称, 该频道表尚未随本仓库发布. 如自行整理频道表, 应按当前数据源更新, 网站 ID 与 XMLTV ID 不一定相同, 名称能够匹配也不代表该频道已有节目数据.
 
-EPG/audit_epg.py 是只读核验脚本, 可以通过 --table 指定频道表, 使用 --download 获取数据, 也可以提前将数据下载至 data 目录. 运行后, 应检查 audit.csv 中的匹配结果、实际节目数量、地区、版本及时间设置, 并处理存在多个匹配结果的频道.
+原归档资料中的 EPG/audit_epg.py(尚未随本仓库发布)是只读核验脚本, 可以通过 --table 指定频道表, 使用 --download 获取数据, 也可以提前将数据下载至 data 目录. 运行后, 应检查 audit.csv 中的匹配结果、实际节目数量、地区、版本及时间设置, 并处理存在多个匹配结果的频道.
 
 确认后, 应将实际 XMLTV ID 填入 M3U 对应频道的 tvg-id, 同时保留原频道号. 将已确认的 XMLTV 数据合并为 guide.xml, 其 XML 根元素应为 tv. 对于重复 ID, 应先处理冲突. 如果需要保留没有节目数据的频道, 可以使用项目提供的 --include-unmatched-channels 参数.
 
@@ -242,7 +242,7 @@ XMLTV 数据: https://epg.pw/xmltv.html?lang=zh-hans
 
 安装后, 应先测试 MKV、FLAC 和 HEVC 等本地文件, 再通过 Codec Tweak Tool 检查解码器优先级. MediaInfo 可以查看媒体编码及码率, GraphStudioNext 可以检查 DirectShow 播放链路, 但不能据此认定 MCE 的电视播放采用了相同滤镜. 无需全局关闭 Media Foundation.
 
-GTX 960 的 LAV DXVA2 硬件解码功能应分别使用 1080p 和 4K 视频进行测试, 并检查画质及掉帧情况. 如果音乐标签识别存在缺失, 可以考虑 WMP Tag Plus. 如果确实需要在 MCE 中控制字幕及音轨, 并且系统兼容相应插件, 可以考虑 ffdshow 与 Media Control, 但应避免它们与 LAV Filters 争用默认格式.
+显卡支持的 LAV DXVA2 硬件解码功能应分别使用 1080p 和 4K 视频进行测试, 并检查画质及掉帧情况. 如果音乐标签识别存在缺失, 可以考虑 WMP Tag Plus. 如果确实需要在 MCE 中控制字幕及音轨, 并且系统兼容相应插件, 可以考虑 ffdshow 与 Media Control, 但应避免它们与 LAV Filters 争用默认格式.
 
 本方案无需安装 Haali、K-Lite 或 Shark007. 对于 Vista 和 Windows 7, 如果需要调整 MCE 菜单, 可以研究 Media Center Studio; Windows 8 及更高版本应优先保留原生菜单入口, 无需盲目替换系统资源或安装台标美化工具.
 
@@ -323,6 +323,6 @@ WHS 2011 / 部署指南 (../WHS_2011.txt) / 文本版 (../WHS_2011.txt)
 
 6. 下载资源与历史资料
 
-软件下载地址、补丁及案例请参阅 TH67+ 软件资源与参考资料 (TH67_02_Downloads.txt) 和 完整下载及参考链接 (02_完整下载及参考链接.txt).
+软件下载地址、补丁及案例请参阅 MCE 与 WHS 软件资源与参考资料 (MCE_WHS_02_Downloads.txt) 和 完整下载及参考链接 (02_完整下载及参考链接.txt).
 
 原归档包的 02_Downloads.txt 与 Links.html 也可作为历史参考. 部分地址及兼容性结论尚未重新验证, 应以实际下载及测试结果为准.
