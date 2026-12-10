@@ -20,7 +20,7 @@ Markdown 版供 GitHub 在线阅读，TXT 版适合下载后使用文本编辑�
 
 - WHS v1：安装与恢复介质、Power Pack 1/2/3、Connector、PC Restore、Drive Extender。
 - WHS 2011：安装介质、Update Rollup、Connector、UEFI/GPT 客户端备份与恢复、Dashboard。
-- OEM 设备：品牌家用服务器的恢复介质、驱动及维护资料。
+- OEM 设备：Lenovo IdeaCentre D400 等品牌家用服务器的恢复介质、驱动及维护资料。
 - Add-in：WHS RemoteApp 2011、WHS Office 2011 及相关历史资料。
 - 自主开发：WHSRemoteAppCE 源代码、测试与调查记录。
 - 联动部署：Windows Media Center、客户端备份及家庭网络存储。
