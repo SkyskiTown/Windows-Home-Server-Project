@@ -66,27 +66,9 @@ MCE
 
 驱动
 
-以下 GTX 960 驱动仅为历史硬件示例, 其他显卡应选择对应的厂商驱动.
+013. 显卡驱动 [厂商官方]
 
-013. GTX960 Vista x64 365.19 [官方]
-
-资源地址: https://www.nvidia.com/en-us/drivers/details/102379/
-
-014. GTX960 Win7/8/8.1 x64 425.31 [官方]
-
-资源地址: https://www.nvidia.com/Download/driverResults.aspx/145870/en-us/1000/
-如需使用 3D Vision, 可优先考虑此版本.
-
-015. GTX960 Win7/8/8.1 x64 475.14 [官方]
-
-资源地址: https://www.nvidia.com/en-us/drivers/details/228714/
-安装前应核对驱动支持的显卡型号.
-此版本可用于普通影音播放.
-
-016. NVIDIA 按系统选 GTX960 [官方]
-
-资源地址: https://www.nvidia.com/Download/Find.aspx
-对于 Windows 10 和 11, 应选择支持 Maxwell 架构显卡的驱动, 而不是直接安装最新版通用驱动.
+资源获取: 前往显卡或整机厂商的官方支持页面, 根据实际硬件、系统版本及架构选择兼容驱动. 对于旧版 Windows, 应查找仍支持该系统的历史版本, 不应直接安装最新驱动.
 
 017. 主板及设备驱动 [厂商官方]
 
@@ -529,11 +511,6 @@ WHS v1
 资源地址: https://ptgmedia.pearsoncmg.com/images/9780672329630/samplechapter/0672329638_CH05.pdf
 此资料介绍原版客户端的安装流程.
 
-162. WHS 2007 Intel OEM 安装集成指南 [厂商资料]
-
-资源地址: https://cdrdv2-public.intel.com/841751/ss4200ehw_whs_integration_guide.pdf
-该资料仅供对应 OEM 设备参考, 并不适用于所有服务器.
-
 WHS 2011
 
 092. 客户端官方矩阵 [官方]
@@ -762,11 +739,6 @@ WHS 2011
 153. 原部署资源 [参考/下载入口]
 
 资源地址: https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/
-请根据所使用的操作系统选择对应版本.
-
-154. 原部署资源 [参考/下载入口]
-
-资源地址: https://www.nvidia.com/en-us/drivers/details/228785/
 请根据所使用的操作系统选择对应版本.
 
 155. 原部署资源 [参考/下载入口]

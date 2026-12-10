@@ -6,7 +6,7 @@
 
 ## 1. 部署范围与基本原则
 
-本手册适用于具备相应系统驱动及媒体播放能力的影音主机，涵盖 Windows Vista SP2、7 SP1、8、8.1、10 和 11 六种客户端系统，以及 WHS v1（2007）和 WHS 2011 两种服务器系统。GTX 960 和 Sony eHome 接收器仅作为历史硬件示例，并非必需配置。
+本手册适用于具备相应系统驱动及媒体播放能力的影音主机，涵盖 Windows Vista SP2、7 SP1、8、8.1、10 和 11 六种客户端系统，以及 WHS v1（2007）和 WHS 2011 两种服务器系统。
 
 建议优先使用 Windows Media Center（MCE）的原生功能。如果原生功能无法满足需求，再考虑兼容的解码器、内嵌插件及 PowerDVD 官方集成功能。只有当 MCE 无法完成相应任务时，才将 Kodi 作为备用播放器。
 
@@ -58,7 +58,7 @@ WHS 2011 在 Windows 11 上的使用案例：<https://forum.home-server-blog.de/
 | 组件 | Vista SP2 x64 | Windows 7 SP1 x64 | Windows 8 x64 |
 | --- | --- | --- | --- |
 | 系统版本 | 6.0，Home Premium / Ultimate | 6.1，Home Premium / Professional / Ultimate | 6.2，Pro with Media Center（非 N 版） |
-| 显卡驱动（GTX 960 示例） | 365.19 | 425.31（3D Vision）或 475.14 | 425.31 或 475.14 |
+| 显卡驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 |
 | Python | 3.6.x，可优先尝试 Vista x86 EXE | 3.8.10 | 3.8.10（候选） |
 | LAV Filters | 0.74.1（候选） | 0.74.1 或 0.79.2（候选） | 0.79.2（候选） |
 | PowerDVD | 14 或兼容的 OEM 版 | 15 Ultra 或 OEM 版 | 15 Ultra 或 OEM 版 |
@@ -71,7 +71,7 @@ WHS 2011 在 Windows 11 上的使用案例：<https://forum.home-server-blog.de/
 | 组件 | Windows 8.1 x64 | Windows 10 x64 | Windows 11 x64 |
 | --- | --- | --- | --- |
 | 系统版本 | 6.3，Pro with Media Center（非 N 版，已安装所需更新） | 10.0，22H2 或现有兼容版本 | 10.0，上游 WMC 项目曾验证 24H2，其他版本需测试 |
-| 显卡驱动（GTX 960 示例） | 425.31 或 475.14 | 支持 Maxwell 的 Windows 10 驱动 | 支持 Maxwell 的 Windows 11 驱动 |
+| 显卡驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 | 对应硬件及系统的兼容驱动 |
 | Python | 3.12.10 | 3.12.10 | 3.12.10 |
 | LAV Filters | 0.79.2（候选） | 0.79.2 或兼容的新版 | 0.79.2 或兼容的新版 |
 | PowerDVD | 15 Ultra 或 OEM 版 | 15 用于测试 MCE 集成，必要时选择新版 | 15 的 MCE 集成需测试，必要时选择兼容新版 |
@@ -87,7 +87,7 @@ WHS 2011 在 Windows 11 上的使用案例：<https://forum.home-server-blog.de/
 
 如果系统服务出现异常，建议先运行 `sfc /scannow`，必要时使用原版介质修复系统。TV Pack 2008（KB953272）原本面向 OEM 设备提供，只有在确有需要时才考虑安装；已经安装该组件的系统可检查 KB977864。原版 MCE 可以利用代理提供的旧版 XML 节目指南导入功能，因此无需仅为了 EPG 而安装 TV Pack。
 
-使用 GTX 960 的 Vista x64 主机可以参考 365.19 驱动，其他显卡应选择对应版本，不宜安装 EPG123、Python 3.12 或面向 Windows 7 及更高版本的普通代理程序。如果无法取得兼容 Vista 的 FFmpeg，可在现代电脑上运行带 `--vista` 参数的代理，并在 Vista 客户端导入节目指南。Kodi 17.6 仅作为备用播放器。
+Vista 应使用与实际显卡及系统架构相匹配的驱动。不宜安装 EPG123、Python 3.12 或面向 Windows 7 及更高版本的普通代理程序。如果无法取得兼容 Vista 的 FFmpeg，可在现代电脑上运行带 `--vista` 参数的代理，并在 Vista 客户端导入节目指南。Kodi 17.6 仅作为备用播放器。
 
 ### 3.3 Windows 7 SP1
 
@@ -96,7 +96,7 @@ WHS 2011 在 Windows 11 上的使用案例：<https://forum.home-server-blog.de/
 3. 重启电脑并运行 `ehshell.exe`，确认 MCE 能够正常启动。
 4. 检查 SHA-2、UCRT 及相关运行库是否齐全，只安装缺少的更新。
 
-显卡驱动应根据是否需要 3D Vision 选择一个版本。EPG123 应采用兼容 Windows 7 的版本。如果 Kodi 20.5 无法正常启动，可以尝试 19.x 或更早的版本，并选择相应版本的插件。
+显卡驱动应根据实际硬件、系统版本和所需播放功能选择。EPG123 应采用兼容 Windows 7 的版本。如果 Kodi 20.5 无法正常启动，可以尝试 19.x 或更早的版本，并选择相应版本的插件。
 
 ### 3.4 Windows 8
 
@@ -135,7 +135,7 @@ Windows 8.0 不适用于 .NET Framework 4.8 或 Windows 8.1 Update 补丁。如�
 
 ### 3.7 Windows 11
 
-Sandy Bridge / Ivy Bridge 等旧平台通常不满足 Windows 11 官方处理器要求，TPM 及其他要求也应逐项核对。本节仅适用于已经安装并能够正常运行的 Windows 11 x64 系统。
+安装 Windows 11 前，应逐项核对官方处理器、TPM 及其他硬件要求。本节仅适用于已经安装并能够正常运行的 Windows 11 x64 系统。
 
 由于 Windows 11 不包含原生 MCE，因此需要使用社区版 WMC。安装前应备份系统和 MCE 数据库；如果已有旧版社区安装包，应先卸载并重启。
 
@@ -153,9 +153,9 @@ Sandy Bridge / Ivy Bridge 等旧平台通常不满足 Windows 11 官方处理器
 
 ### 4.1 驱动与运行库
 
-应根据显卡型号、操作系统及架构选择厂商提供的兼容驱动，第 3 节的 GTX 960 版本仅供参考。主板网卡、声卡及芯片组驱动应按实际型号、硬件修订版本及设备 ID 选择，不应混装其他型号的驱动。
+应根据显卡型号、操作系统及架构选择厂商提供的兼容驱动。主板网卡、声卡及芯片组驱动应按实际型号、硬件修订版本及设备 ID 选择，不应混装其他型号的驱动。
 
-兼容 eHome 的遥控接收器（如 Sony 型号）应优先使用系统自带驱动。安装后，应检查方向键、确认键、返回键、绿色 Media Center 键、播放控制、音量调节及唤醒功能。
+兼容 eHome 的遥控接收器应优先使用系统自带驱动。安装后，应检查方向键、确认键、返回键、绿色 Media Center 键、播放控制、音量调节及唤醒功能。
 
 如果软件需要旧版 DirectX 组件，可以安装 DirectX June 2010。VC++ 运行库应根据软件依赖选择 x86 或 x64 版本，64 位系统也可能需要 32 位运行库。
 

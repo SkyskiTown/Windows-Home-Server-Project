@@ -8,7 +8,7 @@
 
 WHS v1 基于 32 位的 Windows Server 2003。它与 WHS 2011 的安装介质和更新补丁并不通用。
 
-安装前，请准备 Windows Home Server 安装光盘、客户端连接软件光盘（Connector CD）和计算机恢复光盘（PC Restore CD）。如果使用 Lenovo D400 或惠普、宏碁生产的家用服务器，应优先使用该型号专用的原厂恢复介质。
+安装前，请准备 Windows Home Server 安装光盘、客户端连接软件光盘（Connector CD）和计算机恢复光盘（PC Restore CD）。如果使用 品牌家用服务器，应优先使用该型号专用的原厂恢复介质。
 
 建议使用以下硬件配置：
 
@@ -21,13 +21,13 @@ WHS v1 基于 32 位的 Windows Server 2003。它与 WHS 2011 的安装介质和
 
 安装前应断开存有数据的硬盘，以免误删数据。此外，还应准备兼容系统的 32 位存储控制器及网卡驱动。系统盘不宜采用 GPT 分区格式的大容量磁盘或 4Kn 磁盘。
 
-如果使用虚拟机，建议将虚拟网卡设置为桥接模式，使服务器能够接入可信的局域网。不要让飞牛 OS 与 WHS 同时写入同一物理磁盘。宿主机的 RAID 不能代替独立备份。
+如果使用虚拟机，建议将虚拟网卡设置为桥接模式，使服务器能够接入可信的局域网。不要让宿主系统与 WHS 同时写入同一物理磁盘。宿主机的 RAID 不能代替独立备份。
 
 如需核对历史镜像的版本和哈希值，可参考：<https://www.betaarchive.com/forum/viewtopic.php?t=42187>。目前尚未找到经过确认的完整 ISO 下载地址。
 
 ## 2. 安装服务端
 
-1. 从 DVD 启动，选择 **New Installation**。如果使用 Lenovo D400 等品牌家用服务器，请按照原厂恢复向导操作。全新安装时，不应选择 Server Reinstallation。
+1. 从 DVD 启动，选择 **New Installation**。如果使用 品牌家用服务器，请按照原厂恢复向导操作。全新安装时，不应选择 Server Reinstallation。
 2. 输入产品密钥、服务器名称（例如 WHSV1）、管理员密码，并设置日期与时间。
 3. 安装完成后，应检查系统盘、网卡及服务器控制台（Console）能否正常工作。随后，可在路由器中为服务器设置 DHCP 地址保留。
 4. 完成系统备份或创建虚拟机快照后，再逐个连接空白数据盘。
@@ -104,7 +104,7 @@ WHS v1 的文件共享服务仅支持 SMB 1.0。Vista、7、8、8.1 通常具备
 
 对于 Windows 8、8.1 和 10，建议先尝试按照第 4 节的方法安装 PP3 版本的 Connector。如果安装失败，可以尝试兼容模式，但不宜直接修改系统服务或注册表。
 
-2025 年 3 月 16 日，一位使用宏碁 WHS v1 服务器的用户报告称，将安装 CD 复制到 USB，把 setup.exe 和 WHSConnector_x64.msi 的兼容模式设置为 Vista，再运行 setup.exe，可在开始菜单或托盘找到 Console。不过，原帖未能完整回忆操作过程，远程桌面连接失败，也没有确认备份及恢复成功。
+2025 年 3 月 16 日，一位使用 WHS v1 服务器的用户报告称，将安装 CD 复制到 USB，把 setup.exe 和 WHSConnector_x64.msi 的兼容模式设置为 Vista，再运行 setup.exe，可在开始菜单或托盘找到 Console。不过，原帖未能完整回忆操作过程，远程桌面连接失败，也没有确认备份及恢复成功。
 
 原帖：<https://forum.home-server-blog.de/viewtopic.php?p=178413>
 
